@@ -14,6 +14,8 @@ Wirf zuerst einen Blick in **Einstellungen → Rechnungsstellung**. Drei Standar
 - **Standard-MWST-Satz**: ist bei neuen Rechnungen schon gewählt.
 - **Standard-Bankkonto**: dieses Konto steht auf deinen QR-Rechnungen und wird beim Erfassen von Zahlungen verwendet.
 
+Ein Kunde kann [eigene](/de/billing/clients/) haben.
+
 Für QR-Rechnungen brauchst du zudem ein [Bankkonto](/de/banking/bank-accounts/) und die vollständige Adresse deiner Organisation unter **Einstellungen → Details**.
 
 ## Eine Rechnung erstellen
@@ -24,19 +26,27 @@ Für QR-Rechnungen brauchst du zudem ein [Bankkonto](/de/banking/bank-accounts/)
 
 2. Wähle den **Kunde** und prüfe **Rechnungsdatum** und **Fälligkeitsdatum**.
 
-3. Wähle den **MWST-Satz**. Er gilt für die ganze Rechnung.
+3. Wähle die **Währung**. Für eine Fremdwährung gib den **Wechselkurs** ein.
 
-4. Wähle die **Währung**. Für eine Fremdwährung gib den **Wechselkurs** ein.
+4. Wähle den **MWST-Satz**. Er gilt für die ganze Rechnung. Verrechnest du einem Kunden im Ausland Dienstleistungen ohne MWST? Wähle `ULA`, siehe [Sätze](/de/accounting/vat/#sätze).
 
-5. Erfasse die Positionen mit **Position hinzufügen**: **Beschreibung**, **Menge** und **Einzelpreis**. Soll etwas vom Total abgezogen werden, nimm den Typ **Rabatt**.
+5. Wähle ein **Ertragskonto**, wenn der Ertrag nicht auf das Standardkonto gehen soll.
+
+6. Erfasse die Positionen mit **Position hinzufügen**: **Beschreibung**, **Menge** und **Einzelpreis**. Soll etwas vom Total abgezogen werden, nimm den Typ **Rabatt**.
 
 {% /steps %}
 
 Die neue Rechnung ist ein **Entwurf**. Du kannst noch Positionen hinzufügen und entfernen oder die Rechnung ganz löschen.
 
+## Eine Rechnung kopieren
+
+Verrechnest du wieder dasselbe? Wähle bei einer beliebigen Rechnung **Kopieren** und den **Kunde**, denselben oder einen anderen. Du erhältst einen neuen Entwurf mit dem heutigen Datum und denselben Positionen, derselben Währung und demselben Wechselkurs.
+
+Fälligkeitsdatum, MWST-Satz und Ertragskonto kommen aus den aktuellen Einstellungen des Kunden, oder aus deinen, wenn er keine hat. Prüfe bei einer Fremdwährung den Wechselkurs.
+
 ## Ausstellen
 
-Ist alles bereit, wähle **Ausstellen**. nullish vergibt die Rechnungsnummer, bucht die Rechnung im Journal und erzeugt die Zahlungsreferenz. Ab dann sind die Positionen fix.
+Ist alles bereit, wähle **Ausstellen**. nullish vergibt die Rechnungsnummer, bucht die Rechnung im Journal und erzeugt die Zahlungsreferenz. Ab dann sind Angaben und Positionen fix.
 
 {% aside %}
 Rechnungsnummern zählen pro Kunde hoch. Zahlungsreferenzen sind zufällig, damit niemand daraus ablesen kann, wie viele
