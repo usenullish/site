@@ -66,6 +66,10 @@ The **Migrations** menu is only visible to admins.
 
 A migration is all or nothing: either everything is imported, or nothing is and nullish tells you why. Fix the issue, for example a missing period, and choose **Run it again**.
 
+{% aside type="tip" %}
+For example, if it says "The journal references unresolvable VAT codes: UN81/62 (6.20%)", add that [VAT rate](/en/accounting/vat/#rates), here the code `UN81` with a net rate of 6.2 %, and choose **Run it again**.
+{% /aside %}
+
 ## Migrate in batches
 
 You don't have to bring everything at once. Each file can be up to 500 KB, so a long history usually comes in several pieces:
