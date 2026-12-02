@@ -11,13 +11,6 @@ const sketches = ["api", "payment", "mcp"] as const;
   <ol class="steps" data-build-steps>
     {steps.map(({ title, text }, index) => (
       <li class={`step step-${index + 1}`}>
-        <span class="number" aria-hidden="true">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
-        <h3>{title}</h3>
-        <p>{text}</p>
-
         <div class="sketch" aria-hidden="true">
           {sketches[index] === "api" && (
             <div class="lines">
@@ -50,6 +43,15 @@ const sketches = ["api", "payment", "mcp"] as const;
             </div>
           )}
         </div>
+
+        <div class="rail">
+          <span class="number" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+
+        <h3>{title}</h3>
+        <p class="text">{text}</p>
       </li>
     ))}
   </ol>
@@ -118,20 +120,23 @@ const sketches = ["api", "payment", "mcp"] as const;
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.5rem;
-    margin: 2.5rem 0 0;
+    margin: 1rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   .step {
-    position: relative;
     display: flex;
     flex-direction: column;
-    padding-block-start: 1.75rem;
+  }
+
+  .rail {
+    position: relative;
+    margin-block-end: 1.5rem;
     border-block-start: var(--layout-section-border);
   }
 
-  .step::before {
+  .rail::before {
     content: "";
     position: absolute;
     inset-block-start: -1px;
@@ -164,16 +169,17 @@ const sketches = ["api", "payment", "mcp"] as const;
     font-weight: 600;
   }
 
-  p {
+  .text {
     margin: 0.5rem 0 0;
-    color: var(--sl-color-gray-2);
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
   }
 
   .sketch {
     display: grid;
-    flex: auto;
     place-items: end start;
-    padding-block-start: 1.5rem;
+    min-height: 4.25rem;
+    margin-block-end: 2rem;
   }
 
   .lines {
@@ -206,12 +212,16 @@ const sketches = ["api", "payment", "mcp"] as const;
   .scripted .cue,
   .scripted .result {
     opacity: 0;
-    transition: opacity 0.3s ease;
+    translate: 0 0.5rem;
+    transition:
+      opacity 0.4s ease,
+      translate 0.4s ease;
   }
 
   .scripted .shown .cue,
   .scripted .shown .result {
     opacity: 1;
+    translate: 0;
   }
 
   .amount {
