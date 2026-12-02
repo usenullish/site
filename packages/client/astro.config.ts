@@ -177,6 +177,11 @@ The documentation also exists in German, French and Italian under \`/de/\`, \`/f
               translations: { de: "Von Bexio", fr: "Depuis Bexio", it: "Da Bexio" },
               slug: "migration/bexio",
             },
+            {
+              label: "From Banana",
+              translations: { de: "Von Banana", fr: "Depuis Banana", it: "Da Banana" },
+              slug: "migration/banana",
+            },
           ],
         },
         { slug: "data" },
