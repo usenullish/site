@@ -6,7 +6,10 @@
   },
   "hero": {
     "label": "con un assistente IA",
-    "title": ["Contabilità svizzera", "quasi senza fatica"],
+    "title": [
+      "Contabilità svizzera",
+      "quasi senza fatica"
+    ],
     "badge": "Alpha",
     "ledger": {
       "debit": "dare",
@@ -24,17 +27,45 @@
     "label": "Demo dell’assistente nullish",
     "description": "Nell’app nullish facciamo tre domande all’assistente sulla contabilità dell’azienda: quanto ha pagato un cliente quest’anno, quanto c’è ancora sul conto in banca e quanta IVA va versata per il 2026. Ogni risposta arriva con le cifre prese dalla contabilità: le fatture pagate dal cliente, il saldo bancario con entrate e uscite da inizio anno e l’IVA dovuta con il metodo dell’aliquota saldo."
   },
+  "build": {
+    "label": "la parte fai da te",
+    "title": "E resa plug-and-play.",
+    "punchline": "Così i tuoi strumenti si collegano senza problemi.",
+    "steps": [
+      {
+        "title": "Il tuo CRM chiude un affare",
+        "text": "Crea la fattura, QR-fattura compresa, tramite uno dei 150+ endpoint dell’API."
+      },
+      {
+        "title": "Il cliente paga",
+        "text": "Importi l’estratto conto e il pagamento trova la sua fattura."
+      },
+      {
+        "title": "Il tuo agente chiede",
+        "text": "Uno dei 100+ tool MCP risponde con i tuoi numeri."
+      }
+    ]
+  },
   "boring": {
     "label": "la parte noiosa",
-    "title": "E naturalmente, tutto l’essenziale.",
+    "title": "Naturalmente, con tutto l’essenziale.",
+    "punchline": "Tutto quello che ti chiede il fiduciario.",
     "groups": [
       {
         "name": "Fatturazione",
-        "items": ["clienti", "fatture", "fattura QR", "pagata, annullata, ammortizzata"]
+        "items": [
+          "clienti",
+          "fatture",
+          "fattura QR",
+          "pagata, annullata, ammortizzata"
+        ]
       },
       {
         "name": "Banca",
-        "items": ["importazione", "riconciliazione"]
+        "items": [
+          "importazione",
+          "riconciliazione"
+        ]
       },
       {
         "name": "Contabilità",
@@ -49,7 +80,11 @@
       },
       {
         "name": "Team",
-        "items": ["invita i colleghi", "un contabile", "un reviewer"]
+        "items": [
+          "invita i colleghi",
+          "un contabile",
+          "un reviewer"
+        ]
       }
     ]
   },

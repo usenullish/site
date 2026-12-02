@@ -18,7 +18,15 @@ export type I18nVideo = { label: string; description: string };
 export type I18nBoring = {
   label: string;
   title: string;
+  punchline: string;
   groups: { name: string; items: string[] }[];
+};
+
+export type I18nBuild = {
+  label: string;
+  title: string;
+  punchline: string;
+  steps: { title: string; text: string }[];
 };
 
 export type I18nLessBoring = {
@@ -83,6 +91,7 @@ export interface I18n {
   hero: I18nHero;
   video: I18nVideo;
   boring: I18nBoring;
+  build: I18nBuild;
   lessBoring: I18nLessBoring;
   swiss: I18nSwiss;
   features: I18nFeatures;
