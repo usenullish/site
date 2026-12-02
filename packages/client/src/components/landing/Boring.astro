@@ -6,7 +6,7 @@ const { boring } = i18n(Astro.currentLocale);
 const { groups } = boring;
 ---
 
-<Section label={boring.label} title={boring.title}>
+<Section label={boring.label} title={boring.title} punchline={boring.punchline}>
   <dl class="groups">
     {groups.map(({ name, items }) => (
       <div class="group">

@@ -1,0 +1,237 @@
+---
+import Section from "./Section.astro";
+import { i18n } from "../i18n/i18n.ts";
+
+const { build, hero } = i18n(Astro.currentLocale);
+const { steps } = build;
+const sketches = ["api", "payment", "mcp"] as const;
+---
+
+<Section label={build.label} title={build.title} punchline={build.punchline}>
+
+  <ol class="steps" data-build-steps>
+    {steps.map(({ title, text }, index) => (
+      <li class={`step step-${index + 1}`}>
+        <span class="number" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+
+        <h3>{title}</h3>
+        <p>{text}</p>
+
+        <div class="sketch" aria-hidden="true">
+          {sketches[index] === "api" && (
+            <div class="lines">
+              <code>
+                <span class="accent">POST</span> /invoices
+              </code>
+              <code class="result muted">
+                <span class="accent">201</span> #42 · CHF 3’600.00
+              </code>
+            </div>
+          )}
+
+          {sketches[index] === "payment" && (
+            <div class="lines">
+              <p class="amount">
+                <span class="currency">CHF</span> +3’600.00
+              </p>
+              <code class="result muted">
+                RF47 9X2K 81QZ T07M <span class="accent">→ #42</span>
+              </code>
+            </div>
+          )}
+
+          {sketches[index] === "mcp" && (
+            <div class="lines">
+              <p class="ask">{hero.assistant.question}</p>
+              <code class="result muted">
+                <span class="accent">→</span> CHF 1’284.60
+              </code>
+            </div>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+
+
+</Section>
+
+<script>
+  const steps = document.querySelector<HTMLOListElement>("[data-build-steps]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (steps !== null && !reduced) {
+    const items = [...steps.querySelectorAll<HTMLLIElement>(".step")];
+    const clamp = (value: number) => Math.min(Math.max(value, 0), 1);
+
+    let frame = 0;
+
+    const update = () => {
+      const { top } = steps.getBoundingClientRect();
+      const progress = clamp((window.innerHeight * 0.75 - top) / (window.innerHeight * 0.4));
+
+      items.forEach((item, i) =>
+        item.style.setProperty("--progress", String(clamp(progress * items.length - i))),
+      );
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+
+    update();
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      },
+      { once: true },
+    );
+  }
+</script>
+
+<style>
+  @property --progress {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-block-start: 1.75rem;
+    border-block-start: var(--layout-section-border);
+  }
+
+  .step::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--sl-color-accent);
+    transform: scaleX(var(--progress));
+    transform-origin: left;
+  }
+
+  .number {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    translate: 0 -50%;
+    padding-inline-end: 0.5rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-text-accent);
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-xs);
+    font-weight: 700;
+    line-height: 1;
+    z-index: 1;
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: var(--sl-color-gray-2);
+  }
+
+  .sketch {
+    display: grid;
+    flex: auto;
+    place-items: end start;
+    padding-block-start: 1.5rem;
+  }
+
+  .lines {
+    display: grid;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .lines p {
+    margin: 0;
+  }
+
+  code {
+    background: none;
+    padding: 0;
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-white);
+    white-space: nowrap;
+  }
+
+  .muted {
+    color: var(--sl-color-gray-3);
+  }
+
+  .accent {
+    color: var(--sl-color-text-accent);
+  }
+
+  .result {
+    --reveal: clamp(0, calc((var(--progress) - 0.6) * 2.5), 1);
+    opacity: var(--reveal);
+  }
+
+  .amount {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-3xl);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  .amount .currency {
+    font-size: var(--sl-text-sm);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--sl-color-gray-3);
+  }
+
+  .ask {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (min-width: 50rem) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

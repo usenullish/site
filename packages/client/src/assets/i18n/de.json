@@ -6,7 +6,10 @@
   },
   "hero": {
     "label": "mit KI-Assistent",
-    "title": ["Schweizer Buchhaltung", "fast ohne Aufwand"],
+    "title": [
+      "Schweizer Buchhaltung",
+      "fast ohne Aufwand"
+    ],
     "badge": "Alpha",
     "ledger": {
       "debit": "soll",
@@ -24,9 +27,29 @@
     "label": "Demo des nullish-Assistenten",
     "description": "Der Assistent in der nullish-App bekommt drei Fragen zur Buchhaltung einer Firma: Wie viel hat ein Kunde dieses Jahr bezahlt? Was liegt noch auf dem Bankkonto? Wie viel MWST ist für 2026 geschuldet? Er antwortet jeweils mit Zahlen direkt aus der Buchhaltung: den bezahlten Rechnungen des Kunden, dem Banksaldo mit allen Ein- und Ausgängen seit Jahresbeginn und der geschuldeten MWST nach Saldosteuersatz."
   },
+  "build": {
+    "label": "der Bastel-Teil",
+    "title": "Und sie plug-and-play gemacht.",
+    "punchline": "Damit deine eigenen Tools einfach dazupassen.",
+    "steps": [
+      {
+        "title": "Dein CRM schliesst einen Deal ab",
+        "text": "Es erstellt die Rechnung samt QR-Rechnung über einen von 150+ API-Endpunkten."
+      },
+      {
+        "title": "Dein Kunde zahlt",
+        "text": "Kontoauszug importieren, und die Zahlung findet ihre Rechnung."
+      },
+      {
+        "title": "Dein Agent fragt nach",
+        "text": "Eines von 100+ MCP-Tools antwortet mit deinen eigenen Zahlen."
+      }
+    ]
+  },
   "boring": {
     "label": "der langweilige Teil",
-    "title": "Und natürlich alles, was dazugehört.",
+    "title": "Natürlich mit allem, was dazugehört.",
+    "punchline": "So, wie es dein Treuhänder verlangt.",
     "groups": [
       {
         "name": "Rechnungsstellung",
@@ -39,7 +62,10 @@
       },
       {
         "name": "Bank",
-        "items": ["Import", "Abgleich"]
+        "items": [
+          "Import",
+          "Abgleich"
+        ]
       },
       {
         "name": "Buchhaltung",
@@ -54,7 +80,11 @@
       },
       {
         "name": "Team",
-        "items": ["Kollegen einladen", "einen Treuhänder", "einen Reviewer"]
+        "items": [
+          "Kollegen einladen",
+          "einen Treuhänder",
+          "einen Reviewer"
+        ]
       }
     ]
   },
