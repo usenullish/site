@@ -21,7 +21,7 @@ const sketches = ["api", "payment", "mcp"] as const;
         <div class="sketch" aria-hidden="true">
           {sketches[index] === "api" && (
             <div class="lines">
-              <code>
+              <code class="cue">
                 <span class="accent">POST</span> /invoices
               </code>
               <code class="result muted">
@@ -32,7 +32,7 @@ const sketches = ["api", "payment", "mcp"] as const;
 
           {sketches[index] === "payment" && (
             <div class="lines">
-              <p class="amount">
+              <p class="cue amount">
                 <span class="currency">CHF</span> +3’600.00
               </p>
               <code class="result muted">
@@ -43,7 +43,7 @@ const sketches = ["api", "payment", "mcp"] as const;
 
           {sketches[index] === "mcp" && (
             <div class="lines">
-              <p class="ask">{hero.assistant.question}</p>
+              <p class="cue ask">{hero.assistant.question}</p>
               <code class="result muted">
                 <span class="accent">→</span> CHF 1’284.60
               </code>
@@ -65,13 +65,25 @@ const sketches = ["api", "payment", "mcp"] as const;
 
     let frame = 0;
 
+    steps.classList.add("scripted");
+
     const update = () => {
       const { top } = steps.getBoundingClientRect();
       const progress = clamp((window.innerHeight * 0.75 - top) / (window.innerHeight * 0.4));
 
-      items.forEach((item, i) =>
-        item.style.setProperty("--progress", String(clamp(progress * items.length - i))),
-      );
+      items.forEach((item, i) => {
+        const value = clamp(progress * items.length - i);
+
+        item.style.setProperty("--progress", String(value));
+
+        if (value >= 0.6) {
+          item.classList.add("shown");
+        }
+
+        if (progress === 0) {
+          item.classList.remove("shown");
+        }
+      });
     };
 
     const onScroll = () => {
@@ -191,9 +203,15 @@ const sketches = ["api", "payment", "mcp"] as const;
     color: var(--sl-color-text-accent);
   }
 
-  .result {
-    --reveal: clamp(0, calc((var(--progress) - 0.6) * 2.5), 1);
-    opacity: var(--reveal);
+  .scripted .cue,
+  .scripted .result {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .scripted .shown .cue,
+  .scripted .shown .result {
+    opacity: 1;
   }
 
   .amount {
