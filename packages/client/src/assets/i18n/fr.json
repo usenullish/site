@@ -6,10 +6,7 @@
   },
   "hero": {
     "label": "avec un assistant IA",
-    "title": [
-      "Ta compta suisse",
-      "presque sans effort"
-    ],
+    "title": ["Ta compta suisse", "presque sans effort"],
     "badge": "Alpha",
     "ledger": {
       "debit": "débit",
@@ -53,19 +50,11 @@
     "groups": [
       {
         "name": "Facturation",
-        "items": [
-          "clients",
-          "factures",
-          "facture QR suisse",
-          "payée, annulée, amortie"
-        ]
+        "items": ["clients", "factures", "facture QR suisse", "payée, annulée, amortie"]
       },
       {
         "name": "Banque",
-        "items": [
-          "import",
-          "rapprochement"
-        ]
+        "items": ["import", "rapprochement"]
       },
       {
         "name": "Comptabilité",
@@ -80,11 +69,7 @@
       },
       {
         "name": "Équipe",
-        "items": [
-          "invite tes collègues",
-          "une fiduciaire",
-          "un reviewer"
-        ]
+        "items": ["invite tes collègues", "une fiduciaire", "un reviewer"]
       }
     ]
   },

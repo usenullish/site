@@ -6,10 +6,7 @@
   },
   "hero": {
     "label": "con un assistente IA",
-    "title": [
-      "Contabilità svizzera",
-      "quasi senza fatica"
-    ],
+    "title": ["Contabilità svizzera", "quasi senza fatica"],
     "badge": "Alpha",
     "ledger": {
       "debit": "dare",
@@ -53,19 +50,11 @@
     "groups": [
       {
         "name": "Fatturazione",
-        "items": [
-          "clienti",
-          "fatture",
-          "fattura QR",
-          "pagata, annullata, ammortizzata"
-        ]
+        "items": ["clienti", "fatture", "fattura QR", "pagata, annullata, ammortizzata"]
       },
       {
         "name": "Banca",
-        "items": [
-          "importazione",
-          "riconciliazione"
-        ]
+        "items": ["importazione", "riconciliazione"]
       },
       {
         "name": "Contabilità",
@@ -80,11 +69,7 @@
       },
       {
         "name": "Team",
-        "items": [
-          "invita i colleghi",
-          "un contabile",
-          "un reviewer"
-        ]
+        "items": ["invita i colleghi", "un contabile", "un reviewer"]
       }
     ]
   },

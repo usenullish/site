@@ -6,10 +6,7 @@
   },
   "hero": {
     "label": "with an AI assistant",
-    "title": [
-      "Swiss accounting",
-      "almost effortless"
-    ],
+    "title": ["Swiss accounting", "almost effortless"],
     "badge": "Alpha",
     "ledger": {
       "debit": "debit",
@@ -53,19 +50,11 @@
     "groups": [
       {
         "name": "Billing",
-        "items": [
-          "clients",
-          "invoices",
-          "Swiss QR-bill",
-          "paid, void, written off"
-        ]
+        "items": ["clients", "invoices", "Swiss QR-bill", "paid, void, written off"]
       },
       {
         "name": "Banking",
-        "items": [
-          "import",
-          "reconciliation"
-        ]
+        "items": ["import", "reconciliation"]
       },
       {
         "name": "Accounting",
@@ -80,11 +69,7 @@
       },
       {
         "name": "Team",
-        "items": [
-          "invite your colleagues",
-          "an accountant",
-          "a reviewer"
-        ]
+        "items": ["invite your colleagues", "an accountant", "a reviewer"]
       }
     ]
   },

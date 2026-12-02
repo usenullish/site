@@ -6,10 +6,7 @@
   },
   "hero": {
     "label": "mit KI-Assistent",
-    "title": [
-      "Schweizer Buchhaltung",
-      "fast ohne Aufwand"
-    ],
+    "title": ["Schweizer Buchhaltung", "fast ohne Aufwand"],
     "badge": "Alpha",
     "ledger": {
       "debit": "soll",
@@ -62,10 +59,7 @@
       },
       {
         "name": "Bank",
-        "items": [
-          "Import",
-          "Abgleich"
-        ]
+        "items": ["Import", "Abgleich"]
       },
       {
         "name": "Buchhaltung",
@@ -80,11 +74,7 @@
       },
       {
         "name": "Team",
-        "items": [
-          "Kollegen einladen",
-          "einen Treuhänder",
-          "einen Reviewer"
-        ]
+        "items": ["Kollegen einladen", "einen Treuhänder", "einen Reviewer"]
       }
     ]
   },
