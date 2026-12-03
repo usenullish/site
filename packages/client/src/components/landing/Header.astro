@@ -6,6 +6,8 @@ interface Props {
 }
 
 const { label, title, tagline } = Astro.props;
+
+const items = tagline?.split(" / ") ?? [];
 ---
 
 <div class="hero not-content">
@@ -32,7 +34,25 @@ const { label, title, tagline } = Astro.props;
           ))}
         </h1>
 
-        {tagline && <p class="tagline" set:html={tagline} />}
+        {items.length > 1 ? (
+          <p class="tagline list">
+            {items.map((item, i) => (
+              <Fragment>
+                {i > 0 && (
+                  <Fragment>
+                    {" "}
+                    <span class="separator" aria-hidden="true">
+                      {"/"}
+                    </span>{" "}
+                  </Fragment>
+                )}
+                <span class="item" set:html={item} />
+              </Fragment>
+            ))}
+          </p>
+        ) : (
+          tagline && <p class="tagline" set:html={tagline} />
+        )}
 
         <slot />
       </div>
@@ -106,6 +126,21 @@ const { label, title, tagline } = Astro.props;
       font-size: clamp(var(--sl-text-base), calc(0.0625rem + 2vw), var(--sl-text-xl));
       color: var(--sl-color-gray-2);
       line-height: 1.25;
+    }
+
+    .tagline.list {
+      color: var(--sl-color-gray-3);
+      line-height: 1.5;
+      margin-block: -0.5rem;
+    }
+
+    .tagline .item {
+      white-space: nowrap;
+    }
+
+    .tagline .separator {
+      color: var(--sl-color-accent);
+      font-weight: 700;
     }
   }
 
