@@ -29,7 +29,7 @@ Ein neues Jahr übernimmt die Methoden vom Vorjahr. Unsicher, was für dich gilt
 
 ## Sätze
 
-nullish bringt die aktuellen Schweizer Sätze schon mit: bei der effektiven Methode 8,1 %, 2,6 % und 3,8 % für Umsatz- und Vorsteuer, dazu für alle die Sätze für Bezugsteuer und nicht steuerbare Umsätze. Jeder hat einen **Code**, einen **Typ**, einen **Satz (%)** und ein Datum, ab und bis wann er gilt.
+nullish bringt die aktuellen Schweizer Sätze schon mit, gültig seit dem 1. Januar 2024: bei der effektiven Methode 8,1 %, 2,6 % und 3,8 % für Umsatz- und Vorsteuer, dazu für alle die Sätze für Bezugsteuer und nicht steuerbare Umsätze. Jeder hat einen **Code**, einen **Typ**, einen **Satz (%)** und ein Datum, ab und bis wann er gilt.
 
 Bei beiden Methoden:
 
@@ -54,6 +54,12 @@ Nur bei der effektiven Methode:
 | `DOUACE`               | 100 %               | Einfuhrsteuer: Investitionen und übriger Aufwand | 405    |
 
 Rechnest du mit Saldosteuersatz ab, füge unter **Sätze** den Satz hinzu, den dir die ESTV bewilligt hat. Bis dahin erinnert dich nullish daran, dass bei der MWST noch etwas fehlt.
+
+Zum Beispiel, wenn dir die ESTV einen Saldosteuersatz von 6,8 % bewilligt:
+
+| Code (Beispiel) | Satz  | Saldosteuersatz | Wofür    |
+| --------------- | ----- | --------------- | -------- |
+| `UN81/68`       | 8,1 % | 6,8 %           | Verkäufe |
 
 Sätze vom Typ **Nicht steuerbarer Umsatz** sind ohne MWST, gehören aber trotzdem in deine Abrechnung. Jeder hat eine **Ziffer der MWST-Abrechnung**: `CEX` kommt in 220, `ULA`, für im Ausland erbrachte Leistungen, in 221. Fehlt `ULA` in deiner Liste? Füge ihn mit 0 % und Ziffer 221 hinzu.
 
