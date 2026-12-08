@@ -1,0 +1,62 @@
+---
+title: Grok Build
+description: Connect Grok Build to nullish and do your accounting from your editor or terminal, receipts and invoices included.
+head:
+  - tag: title
+    content: "Connect Grok Build to your accounting | nullish"
+---
+
+Grok Build is xAI's AI agent for your editor and terminal. Connect it to nullish and it books, invoices and reconciles for you, with the files on your computer at hand.
+
+{% aside type="tip" %}
+Want nullish in Grok, in your browser or the app? [Write to us](mailto:hi@nullish.ch?subject=nullish%20in%20Grok) so we know to put it first.
+{% /aside %}
+
+## What you can ask
+
+- "Book every receipt in ~/Downloads/receipts as an expense."
+- "Which invoices are still open, and since when?"
+- "Reconcile last week's bank movements."
+- "Invoice Acme for 12 hours of consulting at 150 CHF."
+- "Show me the VAT declaration for Q3."
+
+## Set up
+
+{% aside type="caution" %}
+Grok Build sends what it reads in nullish to xAI, which may process it outside Switzerland. Their terms apply, not ours.
+{% /aside %}
+
+{% steps %}
+
+1. In nullish, open the menu with your name and go to **API keys**, then choose **Create API key**.
+
+2. Give it a **Name**, pick an **Expiration**, and choose **MCP server** as the **Resource**.
+
+3. Pick the **Access**: **Read** to let Grok Build look things up, **Read and write** to let it book and invoice too.
+
+4. Copy the key. It isn't shown again.
+
+5. Make the key available to Grok Build, for example in your shell profile:
+
+   ```sh
+   export NULLISH_API_KEY="nullish_…"
+   ```
+
+6. Add nullish to `~/.cursor/mcp.json`:
+
+   ```json
+   {
+     "mcpServers": {
+       "nullish": {
+         "url": "https://api.nullish.ch/mcp",
+         "headers": {
+           "Authorization": "Bearer ${env:NULLISH_API_KEY}"
+         }
+       }
+     }
+   }
+   ```
+
+7. Restart Grok Build and ask away.
+
+{% /steps %}

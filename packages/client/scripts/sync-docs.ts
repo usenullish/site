@@ -14,6 +14,7 @@ const cleanExistingFiles = async () => {
       "src/content/docs/*/privacy.mdoc",
       "src/content/docs/*/impressum.mdoc",
       "src/content/docs/*/learn/**",
+      "src/content/docs/*/integrations/**",
     ],
   })) {
     await rm(file);
