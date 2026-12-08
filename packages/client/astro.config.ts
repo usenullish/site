@@ -196,6 +196,16 @@ The documentation also exists in German, French and Italian under \`/de/\`, \`/f
           ],
         },
         {
+          label: "Integrations",
+          translations: { de: "Integrationen", fr: "Intégrations", it: "Integrazioni" },
+          collapsed: true,
+          items: [
+            { slug: "integrations/claude-code" },
+            { slug: "integrations/codex" },
+            { slug: "integrations/grok-build" },
+          ],
+        },
+        {
           label: "Developers",
           translations: { de: "Entwickler", fr: "Développeurs", it: "Sviluppatori" },
           collapsed: true,

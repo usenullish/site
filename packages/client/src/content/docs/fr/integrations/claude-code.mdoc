@@ -1,0 +1,48 @@
+---
+title: Claude Code
+description: Branche Claude Code sur nullish et tiens ta comptabilité depuis ton terminal, justificatifs et factures compris.
+head:
+  - tag: title
+    content: "Connecter Claude Code à ta comptabilité | nullish"
+---
+
+Claude Code est l'agent IA d'Anthropic pour le terminal. Branche-le sur nullish et il comptabilise, facture et rapproche pour toi, avec les fichiers de ton ordinateur sous la main.
+
+{% aside type="tip" %}
+Tu veux nullish dans Claude, dans ton navigateur ou l'app desktop ? [Écris-nous](mailto:hi@nullish.ch?subject=nullish%20dans%20Claude) pour qu'on le fasse passer en priorité.
+{% /aside %}
+
+## Ce que tu peux lui demander
+
+- « Comptabilise tous les justificatifs de ~/Downloads/justificatifs comme charges. »
+- « Quelles factures sont encore ouvertes, et depuis quand ? »
+- « Rapproche les mouvements bancaires de la semaine passée. »
+- « Facture à Acme 12 heures de conseil à 150 CHF. »
+- « Montre-moi le décompte TVA du troisième trimestre. »
+
+## Mise en place
+
+{% aside type="caution" %}
+Claude Code envoie ce qu'il lit dans nullish à Anthropic, qui peut le traiter hors de Suisse. Ce sont ses conditions qui s'appliquent, pas les nôtres.
+{% /aside %}
+
+{% steps %}
+
+1. Dans nullish, ouvre le menu à ton nom, va dans **Clés API** et choisis **Créer une clé API**.
+
+2. Donne-lui un **Nom**, choisis une **Expiration** et prends **Serveur MCP** comme **Ressource**.
+
+3. Choisis l'**Accès** : avec **Lecture**, Claude Code peut consulter ; avec **Lecture et écriture**, il peut aussi comptabiliser et facturer.
+
+4. Copie la clé. Tu ne la reverras plus.
+
+5. Ajoute nullish à Claude Code avec ta clé :
+
+   ```sh
+   claude mcp add --transport http nullish https://api.nullish.ch/mcp \
+     --header "Authorization: Bearer nullish_…"
+   ```
+
+6. Lance `claude` et pose tes questions.
+
+{% /steps %}
