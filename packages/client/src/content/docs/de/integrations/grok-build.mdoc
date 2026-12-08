@@ -1,0 +1,62 @@
+---
+title: Grok Build
+description: Verbinde Grok Build mit nullish und erledige deine Buchhaltung im Editor oder Terminal, Belege und Rechnungen inklusive.
+head:
+  - tag: title
+    content: "Grok Build mit deiner Buchhaltung verbinden | nullish"
+---
+
+Grok Build ist der KI-Agent von xAI für Editor und Terminal. Verbinde ihn mit nullish, und er bucht, stellt Rechnungen und gleicht ab, mit den Dateien auf deinem Computer gleich zur Hand.
+
+{% aside type="tip" %}
+Du willst nullish in Grok, im Browser oder in der App? [Schreib uns](mailto:hi@nullish.ch?subject=nullish%20in%20Grok), dann ziehen wir das vor.
+{% /aside %}
+
+## Was du fragen kannst
+
+- «Buch alle Belege in ~/Downloads/Belege als Aufwand.»
+- «Welche Rechnungen sind noch offen, und seit wann?»
+- «Gleich die Bankbewegungen der letzten Woche ab.»
+- «Stell Acme 12 Stunden Beratung à 150 CHF in Rechnung.»
+- «Zeig mir die MWST-Abrechnung fürs dritte Quartal.»
+
+## Einrichten
+
+{% aside type="caution" %}
+Grok Build schickt, was es in nullish liest, an xAI, das die Daten auch ausserhalb der Schweiz verarbeiten kann. Dafür gelten dessen Bedingungen, nicht unsere.
+{% /aside %}
+
+{% steps %}
+
+1. Öffne in nullish das Menü mit deinem Namen, geh zu **API-Schlüssel** und wähle **API-Schlüssel erstellen**.
+
+2. Gib ihm einen **Name**, wähle einen **Ablauf** und wähle **MCP-Server** als **Ressource**.
+
+3. Wähle den **Zugriff**: Mit **Lesen** schaut Grok Build nur nach, mit **Lesen und schreiben** bucht und verrechnet es auch.
+
+4. Kopiere den Schlüssel. Du siehst ihn nur dieses eine Mal.
+
+5. Mach den Schlüssel für Grok Build verfügbar, zum Beispiel in deinem Shell-Profil:
+
+   ```sh
+   export NULLISH_API_KEY="nullish_…"
+   ```
+
+6. Füg nullish in `~/.cursor/mcp.json` hinzu:
+
+   ```json
+   {
+     "mcpServers": {
+       "nullish": {
+         "url": "https://api.nullish.ch/mcp",
+         "headers": {
+           "Authorization": "Bearer ${env:NULLISH_API_KEY}"
+         }
+       }
+     }
+   }
+   ```
+
+7. Starte Grok Build neu und leg los.
+
+{% /steps %}

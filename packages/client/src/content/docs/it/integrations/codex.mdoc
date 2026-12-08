@@ -1,0 +1,55 @@
+---
+title: Codex
+description: Collega Codex a nullish e tieni la contabilità dal terminale, giustificativi e fatture compresi.
+head:
+  - tag: title
+    content: "Collegare Codex alla tua contabilità | nullish"
+---
+
+Codex è l'agente IA di OpenAI per il terminale. Collegalo a nullish: registra, fattura e riconcilia per te, con i file del tuo computer a portata di mano.
+
+{% aside type="tip" %}
+Vuoi nullish in ChatGPT, nel browser o nell'app desktop? [Scrivici](mailto:hi@nullish.ch?subject=nullish%20in%20ChatGPT), così sappiamo che ha la precedenza.
+{% /aside %}
+
+## Cosa puoi chiedergli
+
+- «Registra come costi tutti i giustificativi in ~/Downloads/giustificativi.»
+- «Quali fatture sono ancora aperte, e da quando?»
+- «Riconcilia i movimenti bancari della settimana scorsa.»
+- «Fattura ad Acme 12 ore di consulenza a 150 CHF.»
+- «Mostrami il rendiconto IVA del terzo trimestre.»
+
+## Configurazione
+
+{% aside type="caution" %}
+Codex invia ciò che legge in nullish a OpenAI, che può trattarlo fuori dalla Svizzera. Valgono le sue condizioni, non le nostre.
+{% /aside %}
+
+{% steps %}
+
+1. In nullish, apri il menu con il tuo nome e vai su **Chiavi API**, poi scegli **Crea chiave API**.
+
+2. Dalle un **Nome**, imposta una **Scadenza** e come **Risorsa** scegli **Server MCP**.
+
+3. Scegli l'**Accesso**: con **Lettura** Codex può solo consultare, con **Lettura e scrittura** può anche registrare e fatturare.
+
+4. Copia la chiave: non la rivedrai più.
+
+5. Rendi la chiave disponibile a Codex, per esempio nel profilo della tua shell:
+
+   ```sh
+   export NULLISH_API_KEY="nullish_…"
+   ```
+
+6. Aggiungi nullish in `~/.codex/config.toml`:
+
+   ```toml
+   [mcp_servers.nullish]
+   url = "https://api.nullish.ch/mcp"
+   bearer_token_env_var = "NULLISH_API_KEY"
+   ```
+
+7. Avvia `codex` e chiedi quello che ti serve.
+
+{% /steps %}
