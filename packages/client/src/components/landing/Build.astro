@@ -67,6 +67,8 @@ const sketches = ["api", "payment", "mcp"] as const;
 
     let frame = 0;
 
+    steps.classList.add("scripted");
+
     const update = () => {
       const { top } = steps.getBoundingClientRect();
       const progress = clamp((window.innerHeight * 0.75 - top) / (window.innerHeight * 0.4));
@@ -75,6 +77,14 @@ const sketches = ["api", "payment", "mcp"] as const;
         const value = clamp(progress * items.length - i);
 
         item.style.setProperty("--progress", String(value));
+
+        if (value >= 0.6) {
+          item.classList.add("shown");
+        }
+
+        if (progress === 0) {
+          item.classList.remove("shown");
+        }
       });
     };
 
@@ -197,6 +207,21 @@ const sketches = ["api", "payment", "mcp"] as const;
 
   .accent {
     color: var(--sl-color-text-accent);
+  }
+
+  .scripted .cue,
+  .scripted .result {
+    opacity: 0;
+    translate: 0 0.5rem;
+    transition:
+      opacity 0.4s ease,
+      translate 0.4s ease;
+  }
+
+  .scripted .shown .cue,
+  .scripted .shown .result {
+    opacity: 1;
+    translate: 0;
   }
 
   .amount {
