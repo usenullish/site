@@ -31,7 +31,7 @@
     "steps": [
       {
         "title": "Il tuo CRM chiude un affare",
-        "text": "Crea la fattura, QR-fattura compresa, tramite uno dei 150+ endpoint dell’API."
+        "text": "Tramite uno dei 150+ endpoint dell’API."
       },
       {
         "title": "Il cliente paga",
@@ -39,7 +39,7 @@
       },
       {
         "title": "Il tuo agente chiede",
-        "text": "Uno dei 100+ tool MCP risponde con i tuoi numeri."
+        "text": "Uno dei 100+ tool MCP."
       }
     ]
   },

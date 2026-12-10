@@ -45,9 +45,6 @@ const modules = Array.from({ length: size * size }, (_, i) => {
   <ul class="cards">
     {cards.map(({ title, text }, index) => (
       <li class="card">
-        <h3>{title}</h3>
-        <p>{text}</p>
-
         <div class="sketch" aria-hidden="true">
           {sketches[index] === "ask" && (
             <p class="ask" style={`--chars: ${prompt.length}`}>
@@ -113,6 +110,9 @@ const modules = Array.from({ length: size * size }, (_, i) => {
             </code>
           )}
         </div>
+
+        <h3>{title}</h3>
+        <p>{text}</p>
       </li>
     ))}
   </ul>
@@ -185,10 +185,9 @@ const modules = Array.from({ length: size * size }, (_, i) => {
 
   .sketch {
     display: grid;
-    flex: auto;
     place-items: end start;
-    min-height: 8rem;
-    padding-block-start: 2rem;
+    min-height: 6.5rem;
+    margin-block-end: 1.5rem;
     color: var(--sl-color-gray-3);
   }
 

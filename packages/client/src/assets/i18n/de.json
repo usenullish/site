@@ -31,7 +31,7 @@
     "steps": [
       {
         "title": "Dein CRM schliesst einen Deal ab",
-        "text": "Es erstellt die Rechnung, QR-Rechnung inklusive, über einen von 150+ API-Endpunkten."
+        "text": "Über einen von 150+ API-Endpunkten."
       },
       {
         "title": "Dein Kunde zahlt",
@@ -39,7 +39,7 @@
       },
       {
         "title": "Dein Agent fragt nach",
-        "text": "Eines von 100+ MCP-Tools antwortet mit deinen eigenen Zahlen."
+        "text": "Eines von 100+ MCP-Tools."
       }
     ]
   },
