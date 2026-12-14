@@ -216,6 +216,7 @@ The documentation also exists in German, French and Italian under \`/de/\`, \`/f
             { slug: "security" },
           ],
         },
+        { slug: "changelog" },
         { slug: "contact" },
       ],
       components: {
