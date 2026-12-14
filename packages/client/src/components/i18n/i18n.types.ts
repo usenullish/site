@@ -64,6 +64,7 @@ export type I18nFooter = {
   features: string;
   pricing: string;
   becomeTester: string;
+  changelog: string;
   data: string;
   status: string;
   migrate: string;
