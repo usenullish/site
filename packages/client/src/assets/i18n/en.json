@@ -143,17 +143,21 @@
     "steps": [
       {
         "title": "Your CRM closes a deal",
-        "text": "Through one of 150+ API endpoints."
+        "text": "Through one of 150+ API endpoints.",
+        "source": "CRM"
       },
       {
         "title": "Your client pays",
-        "text": "Import the statement and the payment finds its invoice."
+        "text": "Import the statement and the payment finds its invoice.",
+        "source": "Bank"
       },
       {
         "title": "Your agent asks",
-        "text": "One of 100+ MCP tools."
+        "text": "One of 100+ MCP tools.",
+        "source": "AI agent"
       }
-    ]
+    ],
+    "target": "invoice #42"
   },
   "boring": {
     "label": "the boring part",
