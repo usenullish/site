@@ -24,6 +24,118 @@
     "label": "Demo dell’assistente nullish",
     "description": "Nell’app nullish facciamo tre domande all’assistente sulla contabilità dell’azienda: quanto ha pagato un cliente quest’anno, quanto c’è ancora sul conto in banca e quanta IVA va versata per il 2026. Ogni risposta arriva con le cifre prese dalla contabilità: le fatture pagate dal cliente, il saldo bancario con entrate e uscite da inizio anno e l’IVA dovuta con il metodo dell’aliquota saldo."
   },
+  "demo": {
+    "label": "Demo dell’app nullish",
+    "description": "Un giro nell’app nullish. Chiediamo all’assistente quanto ha pagato un cliente quest’anno, quanto c’è ancora sul conto in banca e quanto paghiamo di stipendi per novembre: ogni risposta arriva con le cifre prese dalla contabilità. Tra una domanda e l’altra, l’app mostra i clienti e le loro fatture, i conti bancari e il giornale, i collaboratori e le loro buste paga.",
+    "nav": {
+      "assistant": "Assistente",
+      "billing": "Fatturazione",
+      "clients": "Clienti",
+      "invoices": "Fatture",
+      "banking": "Banca",
+      "bankAccounts": "Conti bancari",
+      "payroll": "Stipendi",
+      "employees": "Collaboratori",
+      "insurances": "Assicurazioni",
+      "payslips": "Buste paga",
+      "accounting": "Contabilità",
+      "journal": "Giornale",
+      "balanceSheet": "Bilancio",
+      "incomeStatement": "Conto economico",
+      "accountLedger": "Scheda di conto",
+      "vat": "Rendiconto IVA",
+      "organization": "Organizzazione",
+      "team": "Team",
+      "settings": "Impostazioni",
+      "migrations": "Migrazioni"
+    },
+    "chat": {
+      "placeholder": "Chiedi qualcosa su {organization}, ad es. quali fatture sono ancora aperte?",
+      "readOnly": "Solo lettura",
+      "history": "Cronologia",
+      "new": "Nuovo"
+    },
+    "turns": [
+      {
+        "question": "Quanto ci ha pagato Chocolaterie Lumière quest’anno?",
+        "thinking": "Guardo le fatture…",
+        "answer": [
+          "Chocolaterie Lumière SA ha pagato **CHF 9'080.40** quest’anno, per due fatture:",
+          "Da parte loro non resta niente di aperto."
+        ]
+      },
+      {
+        "question": "Quanto resta sul conto in banca?",
+        "thinking": "Guardo la banca…",
+        "answer": [
+          "Sul conto bancario (1020) ci sono **CHF 39'582.25**.",
+          "Sono CHF 57'727.65 in entrata e CHF 18'145.40 in uscita da inizio anno."
+        ]
+      },
+      {
+        "question": "Quanto paghiamo di stipendi per novembre?",
+        "thinking": "Ricerca…",
+        "answer": [
+          "A novembre le tre buste paga arrivano a **CHF 19'100.00** lordi.",
+          "Dopo le deduzioni, CHF 16'868.40 vanno al team."
+        ]
+      }
+    ],
+    "labels": {
+      "search": "Cerca",
+      "all": "Tutti",
+      "type": "Tipo",
+      "name": "Nome",
+      "city": "Località",
+      "email": "E-mail",
+      "phone": "Telefono",
+      "company": "Azienda",
+      "individual": "Privato",
+      "createClient": "Crea un cliente",
+      "issueDate": "Data di emissione",
+      "dueDate": "Data di scadenza",
+      "client": "Cliente",
+      "status": "Stato",
+      "currency": "Valuta",
+      "total": "Totale",
+      "remaining": "Importo aperto",
+      "paidStatus": "Pagata",
+      "createInvoice": "Crea una fattura",
+      "number": "Numero",
+      "amount": "Importo",
+      "iban": "IBAN",
+      "balance": "Saldo",
+      "reconciliation": "Riconciliazione",
+      "upToDate": "Aggiornato",
+      "createBankAccount": "Crea conto bancario",
+      "date": "Data",
+      "reference": "Riferimento",
+      "account": "Conto",
+      "description": "Descrizione",
+      "debit": "Dare",
+      "credit": "Avere",
+      "invoicePayment": "Pagamento della fattura",
+      "invoiceOpening": "Apertura della fattura",
+      "createEntry": "Crea una registrazione",
+      "employee": "Dipendente",
+      "title": "Titolo",
+      "paidOn": "Pagata il",
+      "bank": "Banca",
+      "receivable": "Crediti",
+      "services": "Ricavi da servizi",
+      "rent": "Affitto",
+      "lastName": "Cognome",
+      "firstName": "Nome",
+      "employment": "Impiego",
+      "since": "{workload} dal {date}",
+      "addEmployee": "Aggiungi un collaboratore",
+      "dates": "Date",
+      "gross": "Lordo",
+      "toPay": "Da pagare",
+      "payslipPaid": "Pagata",
+      "generatePayslips": "Genera le buste paga"
+    }
+  },
   "build": {
     "label": "la parte fai da te",
     "title": "E resa plug-and-play.",

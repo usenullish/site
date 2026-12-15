@@ -24,6 +24,118 @@
     "label": "Démo de l’assistant nullish",
     "description": "Dans l’app nullish, on pose trois questions à l’assistant sur la compta de l’entreprise : combien un client a payé cette année, ce qu’il reste sur le compte bancaire et combien de TVA on doit pour 2026. À chaque fois, il répond avec des chiffres tirés de la comptabilité : les factures payées du client, le solde bancaire avec les entrées et les sorties depuis le début de l’année, et la TVA due selon la méthode des taux de la dette fiscale nette."
   },
+  "demo": {
+    "label": "Démo de l’app nullish",
+    "description": "Un tour de l’app nullish. On demande à l’assistant combien un client a payé cette année, ce qu’il reste sur le compte bancaire et combien on verse en salaires pour novembre. À chaque fois, il répond avec des chiffres tirés de la comptabilité. Entre deux questions, l’app montre les clients et leurs factures, les comptes bancaires et le journal, les collaborateurs et leurs décomptes de salaire.",
+    "nav": {
+      "assistant": "Assistant",
+      "billing": "Facturation",
+      "clients": "Clients",
+      "invoices": "Factures",
+      "banking": "Banque",
+      "bankAccounts": "Comptes bancaires",
+      "payroll": "Salaires",
+      "employees": "Collaborateurs",
+      "insurances": "Assurances",
+      "payslips": "Décomptes de salaire",
+      "accounting": "Comptabilité",
+      "journal": "Journal",
+      "balanceSheet": "Bilan",
+      "incomeStatement": "Compte de résultat",
+      "accountLedger": "Feuille de compte",
+      "vat": "Décompte TVA",
+      "organization": "Organisation",
+      "team": "Équipe",
+      "settings": "Paramètres",
+      "migrations": "Migrations"
+    },
+    "chat": {
+      "placeholder": "Pose une question sur {organization}, p. ex. quelles factures sont encore ouvertes ?",
+      "readOnly": "Lecture seule",
+      "history": "Historique",
+      "new": "Nouveau"
+    },
+    "turns": [
+      {
+        "question": "Combien Chocolaterie Lumière nous a payé cette année ?",
+        "thinking": "Je regarde les factures…",
+        "answer": [
+          "Chocolaterie Lumière SA a payé **CHF 9'080,40** cette année, pour deux factures :",
+          "Plus rien n’est ouvert de leur côté."
+        ]
+      },
+      {
+        "question": "Il reste combien sur le compte bancaire ?",
+        "thinking": "Je regarde la banque…",
+        "answer": [
+          "Le compte bancaire (1020) affiche **CHF 39'582,25**.",
+          "Soit CHF 57'727,65 d’entrées et CHF 18'145,40 de sorties depuis le début de l’année."
+        ]
+      },
+      {
+        "question": "Combien on verse en salaires pour novembre ?",
+        "thinking": "Recherche…",
+        "answer": [
+          "En novembre, les trois décomptes de salaire font **CHF 19'100,00** brut.",
+          "Après déductions, CHF 16'868,40 sont versés à l’équipe."
+        ]
+      }
+    ],
+    "labels": {
+      "search": "Rechercher",
+      "all": "Tous",
+      "type": "Type",
+      "name": "Nom",
+      "city": "Localité",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "company": "Entreprise",
+      "individual": "Particulier",
+      "createClient": "Créer un client",
+      "issueDate": "Date d’émission",
+      "dueDate": "Date d’échéance",
+      "client": "Client",
+      "status": "Statut",
+      "currency": "Devise",
+      "total": "Total",
+      "remaining": "Montant ouvert",
+      "paidStatus": "Payée",
+      "createInvoice": "Créer une facture",
+      "number": "Numéro",
+      "amount": "Montant",
+      "iban": "IBAN",
+      "balance": "Solde",
+      "reconciliation": "Rapprochement",
+      "upToDate": "À jour",
+      "createBankAccount": "Créer un compte bancaire",
+      "date": "Date",
+      "reference": "Référence",
+      "account": "Compte",
+      "description": "Description",
+      "debit": "Débit",
+      "credit": "Crédit",
+      "invoicePayment": "Paiement de facture",
+      "invoiceOpening": "Ouverture de facture",
+      "createEntry": "Créer une écriture",
+      "employee": "Employé·e",
+      "title": "Titre",
+      "paidOn": "Payée le",
+      "bank": "Banque",
+      "receivable": "Créances",
+      "services": "Ventes de prestations",
+      "rent": "Loyer",
+      "lastName": "Nom",
+      "firstName": "Prénom",
+      "employment": "Emploi",
+      "since": "{workload} depuis le {date}",
+      "addEmployee": "Ajouter un collaborateur",
+      "dates": "Dates",
+      "gross": "Brut",
+      "toPay": "À payer",
+      "payslipPaid": "Payé",
+      "generatePayslips": "Générer les décomptes de salaire"
+    }
+  },
   "build": {
     "label": "la partie bricolage",
     "title": "Et rendue plug-and-play.",
