@@ -186,7 +186,6 @@ const modules = Array.from({ length: size * size }, (_, i) => {
   .sketch {
     display: grid;
     place-items: end start;
-    min-height: 6.5rem;
     margin-block-end: 1.5rem;
     color: var(--sl-color-gray-3);
   }
@@ -390,6 +389,10 @@ const modules = Array.from({ length: size * size }, (_, i) => {
   @media (min-width: 50rem) {
     .cards {
       grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sketch {
+      min-height: 6.5rem;
     }
   }
 
