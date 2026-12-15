@@ -102,7 +102,8 @@ export type I18nBuild = {
   label: string;
   title: string;
   punchline: string;
-  steps: { title: string; text: string }[];
+  steps: { title: string; text: string; source: string }[];
+  target: string;
 };
 
 export type I18nBoring = {

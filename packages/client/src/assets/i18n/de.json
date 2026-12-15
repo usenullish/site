@@ -143,17 +143,21 @@
     "steps": [
       {
         "title": "Dein CRM schliesst einen Deal ab",
-        "text": "Über einen von 150+ API-Endpunkten."
+        "text": "Über einen von 150+ API-Endpunkten.",
+        "source": "CRM"
       },
       {
         "title": "Dein Kunde zahlt",
-        "text": "Kontoauszug importieren, und die Zahlung findet ihre Rechnung."
+        "text": "Kontoauszug importieren, und die Zahlung findet ihre Rechnung.",
+        "source": "Bank"
       },
       {
         "title": "Dein Agent fragt nach",
-        "text": "Eines von 100+ MCP-Tools."
+        "text": "Eines von 100+ MCP-Tools.",
+        "source": "KI-Agent"
       }
-    ]
+    ],
+    "target": "Rechnung #42"
   },
   "boring": {
     "label": "der langweilige Teil",

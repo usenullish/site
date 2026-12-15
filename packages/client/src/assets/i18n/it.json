@@ -143,17 +143,21 @@
     "steps": [
       {
         "title": "Il tuo CRM chiude un affare",
-        "text": "Tramite uno dei 150+ endpoint dell’API."
+        "text": "Tramite uno dei 150+ endpoint dell’API.",
+        "source": "CRM"
       },
       {
         "title": "Il cliente paga",
-        "text": "Importi l’estratto conto e il pagamento trova la sua fattura."
+        "text": "Importi l’estratto conto e il pagamento trova la sua fattura.",
+        "source": "Banca"
       },
       {
         "title": "Il tuo agente chiede",
-        "text": "Uno dei 100+ tool MCP."
+        "text": "Uno dei 100+ tool MCP.",
+        "source": "Agente IA"
       }
-    ]
+    ],
+    "target": "fattura #42"
   },
   "boring": {
     "label": "la parte noiosa",
