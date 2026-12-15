@@ -24,6 +24,118 @@
     "label": "Demo des nullish-Assistenten",
     "description": "Der Assistent in der nullish-App bekommt drei Fragen zur Buchhaltung einer Firma: Wie viel hat ein Kunde dieses Jahr bezahlt? Was liegt noch auf dem Bankkonto? Wie viel MWST ist für 2026 geschuldet? Er antwortet jeweils mit Zahlen direkt aus der Buchhaltung: den bezahlten Rechnungen des Kunden, dem Banksaldo mit allen Ein- und Ausgängen seit Jahresbeginn und der geschuldeten MWST nach Saldosteuersatz."
   },
+  "demo": {
+    "label": "Demo der nullish-App",
+    "description": "Ein Rundgang durch die nullish-App. Der Assistent bekommt drei Fragen: Wie viel hat ein Kunde dieses Jahr bezahlt? Was liegt noch auf dem Bankkonto? Wie viel geht im November an Löhnen raus? Er antwortet jeweils mit Zahlen direkt aus der Buchhaltung. Dazwischen zeigt die App die Kunden und ihre Rechnungen, die Bankkonten und das Journal, die Mitarbeitenden und ihre Lohnabrechnungen.",
+    "nav": {
+      "assistant": "Assistent",
+      "billing": "Rechnungsstellung",
+      "clients": "Kunden",
+      "invoices": "Rechnungen",
+      "banking": "Bank",
+      "bankAccounts": "Bankkonten",
+      "payroll": "Löhne",
+      "employees": "Mitarbeitende",
+      "insurances": "Versicherungen",
+      "payslips": "Lohnabrechnungen",
+      "accounting": "Buchhaltung",
+      "journal": "Journal",
+      "balanceSheet": "Bilanz",
+      "incomeStatement": "Erfolgsrechnung",
+      "accountLedger": "Kontoblatt",
+      "vat": "MWST-Abrechnung",
+      "organization": "Organisation",
+      "team": "Team",
+      "settings": "Einstellungen",
+      "migrations": "Migrationen"
+    },
+    "chat": {
+      "placeholder": "Frag etwas zu {organization}, z. B. welche Rechnungen noch offen sind?",
+      "readOnly": "Nur lesen",
+      "history": "Verlauf",
+      "new": "Neu"
+    },
+    "turns": [
+      {
+        "question": "Wie viel hat uns Chocolaterie Lumière dieses Jahr bezahlt?",
+        "thinking": "Ich schaue die Rechnungen an…",
+        "answer": [
+          "Chocolaterie Lumière SA hat dieses Jahr **CHF 9'080.40** bezahlt, für zwei Rechnungen:",
+          "Bei ihnen ist nichts mehr offen."
+        ]
+      },
+      {
+        "question": "Was ist noch auf dem Bankkonto?",
+        "thinking": "Ich schaue die Bank an…",
+        "answer": [
+          "Auf dem Bankkonto (1020) liegen **CHF 39'582.25**.",
+          "Das sind CHF 57'727.65 Eingänge und CHF 18'145.40 Ausgänge seit Jahresbeginn."
+        ]
+      },
+      {
+        "question": "Wie viel zahlen wir im November an Löhnen?",
+        "thinking": "Wird nachgeschlagen…",
+        "answer": [
+          "Im November kommen die drei Lohnabrechnungen auf **CHF 19'100.00** brutto.",
+          "Nach den Abzügen werden CHF 16'868.40 ans Team ausbezahlt."
+        ]
+      }
+    ],
+    "labels": {
+      "search": "Suchen",
+      "all": "Alle",
+      "type": "Typ",
+      "name": "Name",
+      "city": "Ort",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "company": "Unternehmen",
+      "individual": "Privatperson",
+      "createClient": "Kunde erstellen",
+      "issueDate": "Rechnungsdatum",
+      "dueDate": "Fälligkeitsdatum",
+      "client": "Kunde",
+      "status": "Status",
+      "currency": "Währung",
+      "total": "Total",
+      "remaining": "Offener Betrag",
+      "paidStatus": "Bezahlt",
+      "createInvoice": "Rechnung erstellen",
+      "number": "Nummer",
+      "amount": "Betrag",
+      "iban": "IBAN",
+      "balance": "Saldo",
+      "reconciliation": "Abgleich",
+      "upToDate": "Aktuell",
+      "createBankAccount": "Bankkonto erstellen",
+      "date": "Datum",
+      "reference": "Referenz",
+      "account": "Konto",
+      "description": "Beschreibung",
+      "debit": "Soll",
+      "credit": "Haben",
+      "invoicePayment": "Rechnungszahlung",
+      "invoiceOpening": "Rechnungseröffnung",
+      "createEntry": "Neue Buchung erstellen",
+      "employee": "Mitarbeitende",
+      "title": "Titel",
+      "paidOn": "Bezahlt am",
+      "bank": "Bank",
+      "receivable": "Forderungen",
+      "services": "Dienstleistungserlös",
+      "rent": "Miete",
+      "lastName": "Nachname",
+      "firstName": "Vorname",
+      "employment": "Anstellung",
+      "since": "{workload} seit {date}",
+      "addEmployee": "Mitarbeitende hinzufügen",
+      "dates": "Daten",
+      "gross": "Brutto",
+      "toPay": "Auszuzahlen",
+      "payslipPaid": "Bezahlt",
+      "generatePayslips": "Lohnabrechnungen erstellen"
+    }
+  },
   "build": {
     "label": "der Bastel-Teil",
     "title": "Und sie plug-and-play gemacht.",

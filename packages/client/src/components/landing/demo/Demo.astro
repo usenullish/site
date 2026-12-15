@@ -1,0 +1,1202 @@
+---
+import {
+  ArrowUp,
+  Bell,
+  ChevronDown,
+  ChevronRight,
+  ChevronsUpDown,
+  Ellipsis,
+  Eye,
+  PanelLeft,
+  Plus,
+  Search,
+  Sun,
+} from "@lucide/astro";
+import { i18n } from "../../i18n/i18n.ts";
+import {
+  client,
+  clients,
+  employees,
+  invoices,
+  journal,
+  organization,
+  paid,
+  sidebar,
+  views as screens,
+} from "./data.ts";
+
+const { lang, demo } = i18n(Astro.currentLocale);
+const { nav: n, chat, turns, labels: t } = demo;
+
+const month = new Intl.DateTimeFormat(`${lang}-CH`, { month: "long", year: "numeric" }).format(
+  new Date(2026, 10, 1),
+);
+
+const numbers = new Intl.NumberFormat(`${lang}-CH`, {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const chf = (value: number) => `${numbers.format(value)} CHF`;
+const date = (value: string) => (lang === "fr" ? value.replaceAll(".", "/") : value);
+const fill = (text: string, values: Record<string, string>) =>
+  text.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
+const strong = (text: string) => text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const initials = (first: string, last: string) => `${first[0]}${last[0]}`;
+
+const navigation = sidebar({ nav: n });
+const views = screens({ nav: n, month });
+const entries = journal({ labels: t });
+---
+
+<figure
+  class="demo not-content"
+  role="img"
+  aria-label={demo.label}
+  aria-describedby="demo-description"
+>
+  <div class="stage" aria-hidden="true">
+    <div class="window">
+      <aside class="side layer">
+        <div class="org">
+          <span class="org-logo">S</span>
+          <strong>{organization}</strong>
+          <ChevronsUpDown class="icon" />
+        </div>
+
+        <nav>
+          {navigation.map(({ group, items }) => (
+            <div class="group">
+              {group !== undefined && <span class="group-label">{group}</span>}
+              {items.map(({ id, icon: Glyph, label, more }) => (
+                <span class:list={["item", { active: id === "assistant" }]} data-nav={id}>
+                  <Glyph class="icon" />
+                  {label}
+                  {more === true && <ChevronRight class="icon more" />}
+                </span>
+              ))}
+            </div>
+          ))}
+        </nav>
+
+        <div class="user">
+          <span class="avatar">A</span>
+          <span class="who">
+            <strong>Alex</strong>
+            <small>alex@example.com</small>
+          </span>
+          <ChevronsUpDown class="icon" />
+        </div>
+      </aside>
+
+      <header class="bar layer">
+        <PanelLeft class="icon" />
+        <span class="crumbs">
+          {organization}
+          {Object.entries(views).map(([id, { crumbs }]) => (
+            <span class:list={["trail", { active: id === "chat" }]} data-for={id}>
+              {crumbs.map((crumb, index) => (
+                <>
+                  <ChevronRight class="icon sep" />
+                  <span class:list={{ current: index === crumbs.length - 1 }}>{crumb}</span>
+                </>
+              ))}
+            </span>
+          ))}
+        </span>
+        <span class="tools">
+          <Bell class="icon" />
+          <Sun class="icon" />
+        </span>
+      </header>
+
+      <main class="center layer">
+        <section class="view chat active" data-for="chat" data-nav={views.chat.nav}>
+          <div class="thread">
+            {turns.map(({ question, thinking, answer }, index) => (
+              <div class="turn" data-state="answered">
+                <p class="ask">{question}</p>
+                <p class="thinking">{thinking}</p>
+                <div class="answer">
+                  <p set:html={strong(answer[0])} />
+                  {index === 0 && (
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>{t.title}</th>
+                          <th>{t.paidOn}</th>
+                          <th>{t.amount}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {paid.map(({ title, date: on, amount }) => (
+                          <tr>
+                            <td>{title}</td>
+                            <td>{date(on)}</td>
+                            <td class="num">{chf(amount)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                  {answer.slice(1).map((line) => (
+                    <p set:html={strong(line)} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="composer">
+            <p class="input">
+              <span class="typed"></span>
+              <span class="placeholder">{fill(chat.placeholder, { organization })}</span>
+            </p>
+            <div class="composer-actions">
+              <span class="mode">
+                <Eye class="icon" />
+                {chat.readOnly}
+              </span>
+              <span class="send">
+                <ArrowUp class="icon" />
+              </span>
+            </div>
+          </div>
+          <div class="chips">
+            <span>{chat.history}</span>
+            <span>{chat.new}</span>
+            <span>qwen3.5:4b</span>
+          </div>
+        </section>
+
+        <section class="view page" data-for="clients" data-nav={views.clients.nav}>
+          <div class="toolbar">
+            <span class="field">
+              {t.type}: {t.all}
+              <ChevronDown class="icon" />
+            </span>
+            <span class="field wide">
+              <Search class="icon" />
+              <span class="dim">{t.search}</span>
+            </span>
+            <span class="primary">
+              <Plus class="icon" />
+              {t.createClient}
+            </span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>{t.name}</th>
+                <th>{t.type}</th>
+                <th>{t.city}</th>
+                <th>{t.email}</th>
+                <th>{t.phone}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {clients.map(({ name, company, city, email, phone }) => (
+                <tr class:list={{ match: name === client }}>
+                  <td>{name}</td>
+                  <td>{company ? t.company : t.individual}</td>
+                  <td>{city}</td>
+                  <td>{email}</td>
+                  <td>{phone}</td>
+                  <td class="dots">
+                    <Ellipsis class="icon" />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="view page" data-for="invoices" data-nav={views.invoices.nav}>
+          <div class="toolbar">
+            <span class="field">
+              {t.status}: {t.all}
+              <ChevronDown class="icon" />
+            </span>
+            <span class="primary">
+              <Plus class="icon" />
+              {t.createInvoice}
+            </span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>{t.issueDate}</th>
+                <th>{t.dueDate}</th>
+                <th>{t.client}</th>
+                <th>{t.status}</th>
+                <th>{t.currency}</th>
+                <th class="num">{t.total}</th>
+                <th class="num">{t.remaining}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {invoices.map(({ issued, due, client: name, total }) => (
+                <tr class:list={{ match: name === client }}>
+                  <td>{date(issued)}</td>
+                  <td>{date(due)}</td>
+                  <td>{name}</td>
+                  <td>
+                    <span class="badge">{t.paidStatus}</span>
+                  </td>
+                  <td>CHF</td>
+                  <td class="num">{chf(total)}</td>
+                  <td class="num">{chf(0)}</td>
+                  <td class="dots">
+                    <Ellipsis class="icon" />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="view page" data-for="bank" data-nav={views.bank.nav}>
+          <div class="toolbar end">
+            <span class="primary">
+              <Plus class="icon" />
+              {t.createBankAccount}
+            </span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>{t.name}</th>
+                <th>{t.iban}</th>
+                <th>{t.currency}</th>
+                <th class="num">{t.balance}</th>
+                <th>{t.reconciliation}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="match">
+                <td>ZKB</td>
+                <td>CH39 0870 4016 0754 7300 7</td>
+                <td>CHF</td>
+                <td class="num">{chf(39582.25)}</td>
+                <td>
+                  <span class="badge">{t.upToDate}</span>
+                </td>
+                <td class="dots">
+                  <Ellipsis class="icon" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="view page" data-for="journal" data-nav={views.journal.nav}>
+          <div class="toolbar">
+            <span class="field wide">
+              <Search class="icon" />
+              <span class="dim">{t.number}</span>
+            </span>
+            <span class="field wide">
+              <Search class="icon" />
+              <span class="dim">{t.reference}</span>
+            </span>
+            <span class="primary">
+              <Plus class="icon" />
+              {t.createEntry}
+            </span>
+          </div>
+          <table class="entries">
+            <thead>
+              <tr>
+                <th>{t.number}</th>
+                <th>{t.date}</th>
+                <th>{t.reference}</th>
+                <th>{t.account}</th>
+                <th>{t.description}</th>
+                <th class="num">{t.debit}</th>
+                <th class="num">{t.credit}</th>
+              </tr>
+            </thead>
+            {entries.map(
+              ({ number, date: on, reference, tag, debit, credit, text, amount, match }) => (
+                <tbody class:list={{ match }}>
+                  <tr>
+                    <td rowspan="2">
+                      <u>{number}</u>
+                    </td>
+                    <td rowspan="2">{date(on)}</td>
+                    <td rowspan="2">{tag ? <span class="tag">{reference}</span> : reference}</td>
+                    <td>{debit}</td>
+                    <td>{text}</td>
+                    <td class="num">{chf(amount)}</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>{credit}</td>
+                    <td>{text}</td>
+                    <td></td>
+                    <td class="num">{chf(amount)}</td>
+                  </tr>
+                </tbody>
+              ),
+            )}
+          </table>
+        </section>
+
+        <section class="view page" data-for="employees" data-nav={views.employees.nav}>
+          <div class="toolbar">
+            <span class="field wide">
+              <Search class="icon" />
+              <span class="dim">{t.search}</span>
+            </span>
+            <span class="primary">
+              <Plus class="icon" />
+              {t.addEmployee}
+            </span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>{t.lastName}</th>
+                <th>{t.firstName}</th>
+                <th>{t.employment}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {employees.map(({ last, first, workload, since }) => (
+                <tr>
+                  <td>
+                    <span class="initials">{initials(first, last)}</span>
+                  </td>
+                  <td>{last}</td>
+                  <td>{first}</td>
+                  <td>{fill(t.since, { workload, date: date(since) })}</td>
+                  <td class="dots">
+                    <Ellipsis class="icon" />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="view page" data-for="payslips" data-nav={views.payslips.nav}>
+          <div class="toolbar">
+            <strong class="title">
+              {month} <span class="badge">{t.payslipPaid}</span>
+            </strong>
+            <span class="primary">
+              <Plus class="icon" />
+              {t.generatePayslips}
+            </span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>{t.employee}</th>
+                <th>{t.dates}</th>
+                <th>{t.currency}</th>
+                <th class="num">{t.gross}</th>
+                <th class="num">{t.toPay}</th>
+                <th>{t.status}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {employees.map(({ last, first, gross, toPay }, index) => (
+                <tr style={`--i: ${index}`}>
+                  <td>
+                    {first} {last}
+                  </td>
+                  <td>
+                    {date("01.11.2026")} – {date("30.11.2026")}
+                  </td>
+                  <td>CHF</td>
+                  <td class="num">{chf(gross)}</td>
+                  <td class="num">{chf(toPay)}</td>
+                  <td>
+                    <span class="badge">{t.payslipPaid}</span>
+                  </td>
+                  <td class="dots">
+                    <Ellipsis class="icon" />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3"></td>
+                <td class="num">{chf(employees.reduce((sum, { gross }) => sum + gross, 0))}</td>
+                <td class="num">{chf(employees.reduce((sum, { toPay }) => sum + toPay, 0))}</td>
+                <td colspan="2"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <figcaption id="demo-description" class="sr-only">
+    {demo.description}
+  </figcaption>
+</figure>
+
+<script>
+  type View = "chat" | "clients" | "invoices" | "bank" | "journal" | "employees" | "payslips";
+
+  const figure = document.querySelector<HTMLElement>("figure.demo");
+  const win = figure?.querySelector<HTMLElement>(".window");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (
+    figure !== null &&
+    figure !== undefined &&
+    win !== null &&
+    win !== undefined &&
+    !reduced.matches
+  ) {
+    const flight = 2600;
+
+    const story: { turn: number; screens: View[] }[] = [
+      { turn: 0, screens: ["clients", "invoices"] },
+      { turn: 1, screens: ["bank", "journal"] },
+      { turn: 2, screens: ["employees", "payslips"] },
+    ];
+
+    const thread = win.querySelector<HTMLElement>(".thread");
+    const turns = [...win.querySelectorAll<HTMLElement>(".turn")];
+    const input = win.querySelector<HTMLElement>(".composer .typed");
+
+    let visible = false;
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      figure.classList.toggle("paused", !visible);
+    }).observe(figure);
+
+    const wait = (ms: number) =>
+      new Promise<void>((resolve) => {
+        let left = ms;
+        let last = performance.now();
+
+        const tick = (now: number) => {
+          if (visible) {
+            left -= Math.min(now - last, 100);
+          }
+
+          last = now;
+
+          if (left <= 0) {
+            resolve();
+            return;
+          }
+
+          requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+      });
+
+    const show = (view: View) => {
+      const section = win.querySelector<HTMLElement>(`.view[data-for="${view}"]`);
+
+      win.querySelectorAll(".view.active, .trail.active, .item.active").forEach((element) => {
+        element.classList.remove("active");
+      });
+
+      section?.classList.add("active");
+      win.querySelector(`.trail[data-for="${view}"]`)?.classList.add("active");
+      win.querySelector(`.item[data-nav="${section?.dataset.nav}"]`)?.classList.add("active");
+
+      delete win.dataset.highlight;
+    };
+
+    const fly = async (view: View) => {
+      win.dataset.flight = "";
+      await wait(flight * 0.46);
+      show(view);
+      await wait(flight * 0.54);
+      delete win.dataset.flight;
+    };
+
+    const scroll = () => thread?.scrollTo({ top: thread.scrollHeight, behavior: "smooth" });
+
+    const ask = async (turn: HTMLElement) => {
+      const question = turn.querySelector(".ask")?.textContent ?? "";
+
+      await wait(700);
+
+      if (input !== null) {
+        for (const char of question) {
+          input.textContent += char;
+          await wait(28 + Math.random() * 36);
+        }
+      }
+
+      await wait(350);
+
+      if (input !== null) {
+        input.textContent = "";
+      }
+
+      turn.dataset.state = "asked";
+      scroll();
+      await wait(1300);
+
+      turn.dataset.state = "answered";
+      scroll();
+      await wait(2200);
+    };
+
+    const play = async () => {
+      for (let first = true; ; first = false) {
+        turns.forEach((turn, index) => (turn.dataset.state = index === 0 ? "answered" : "hidden"));
+        thread?.scrollTo({ top: 0 });
+
+        if (!first) {
+          await fly("chat");
+        }
+
+        await wait(2200);
+
+        for (const [index, { turn, screens }] of story.entries()) {
+          if (index > 0) {
+            await ask(turns[turn]);
+          }
+
+          for (const screen of screens) {
+            await fly(screen);
+            await wait(500);
+            win.dataset.highlight = "";
+            await wait(2400);
+          }
+
+          if (index < story.length - 1) {
+            await fly("chat");
+          }
+        }
+      }
+    };
+
+    play();
+  }
+</script>
+
+<style>
+  .demo {
+    --s-bg: var(--sl-color-black);
+    --s-ink: var(--sl-color-white);
+    --s-dim: var(--sl-color-gray-3);
+    --s-side: color-mix(in oklab, var(--s-ink) 3%, var(--s-bg));
+    --s-line: color-mix(in oklab, var(--s-ink) 11%, var(--s-bg));
+    --s-soft: color-mix(in oklab, var(--s-ink) 7%, var(--s-bg));
+    --s-accent: var(--sl-color-accent);
+    --s-shadow: color-mix(in oklab, var(--s-ink) 22%, transparent);
+    --flight: 2.6s cubic-bezier(0.45, 0, 0.25, 1) both;
+
+    margin: 0;
+    container-type: inline-size;
+  }
+
+  :global(:root[data-theme="dark"]) .demo {
+    --s-shadow: oklch(0 0 0 / 65%);
+  }
+
+  @media (max-width: 49.99rem) {
+    .demo {
+      display: none;
+    }
+  }
+
+  .stage {
+    perspective: 1650px;
+  }
+
+  .window {
+    position: relative;
+    display: grid;
+    grid-template-columns: 19em 1fr;
+    grid-template-rows: 3.4em 1fr;
+    aspect-ratio: 1440 / 880;
+    font-size: 0.9cqi;
+    line-height: 1.5;
+    color: var(--s-ink);
+    background: var(--s-bg);
+    border: 1px solid var(--sl-color-hairline-shade);
+    overflow: hidden;
+  }
+
+  :global(:root[data-theme="dark"]) .window {
+    border-color: var(--sl-color-text-accent);
+  }
+
+  .window p {
+    margin: 0;
+  }
+
+  .icon {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .layer {
+    background: var(--s-bg);
+  }
+
+  .side {
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 0.7em 0.6em;
+    background: var(--s-side);
+    border-right: 1px solid var(--s-line);
+    overflow: hidden;
+  }
+
+  .org,
+  .user {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.1em 0.4em;
+  }
+
+  .org strong,
+  .who {
+    flex: 1;
+    white-space: nowrap;
+  }
+
+  .org-logo {
+    display: grid;
+    place-items: center;
+    width: 2.2em;
+    height: 2.2em;
+    color: oklch(1 0 0);
+    background: var(--s-accent);
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .group-label {
+    padding: 0 0.4em 0.2em;
+    color: var(--s-dim);
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.28em 0.4em;
+    white-space: nowrap;
+    transition: background-color 0.4s;
+  }
+
+  .item.active {
+    background: var(--s-soft);
+  }
+
+  .item .more {
+    margin-left: auto;
+  }
+
+  .avatar,
+  .initials {
+    display: inline-grid;
+    place-items: center;
+    width: 2.2em;
+    height: 2.2em;
+    border-radius: 50%;
+    background: var(--s-soft);
+  }
+
+  .initials {
+    width: 2em;
+    height: 2em;
+    margin-right: 0.4em;
+    font-size: 0.9em;
+    color: var(--s-dim);
+    border: 1px solid var(--s-line);
+  }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .who small {
+    color: var(--s-dim);
+    font-size: 0.9em;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    padding: 0 1.4em;
+    color: var(--s-dim);
+    border-bottom: 1px solid var(--s-line);
+  }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding-left: 1em;
+    border-left: 1px solid var(--s-line);
+    white-space: nowrap;
+  }
+
+  .trail {
+    display: none;
+    align-items: center;
+  }
+
+  .trail.active {
+    display: flex;
+  }
+
+  .sep {
+    margin: 0 0.4em;
+    width: 0.9em;
+  }
+
+  .current {
+    color: var(--s-ink);
+  }
+
+  .tools {
+    display: flex;
+    gap: 1.4em;
+    color: var(--s-ink);
+  }
+
+  .center {
+    position: relative;
+    display: grid;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .view {
+    grid-area: 1 / 1;
+    min-height: 0;
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s,
+      visibility 0.3s;
+  }
+
+  .view.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .chat {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6em 14% 1.2em;
+  }
+
+  .thread {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6em;
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 1.6em;
+    overflow: hidden;
+  }
+
+  .turn {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em;
+  }
+
+  .ask {
+    align-self: flex-end;
+    padding: 0.5em 0.8em;
+    color: oklch(1 0 0);
+    background: var(--s-accent);
+  }
+
+  .thinking {
+    color: var(--s-dim);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  .answer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9em;
+  }
+
+  .turn[data-state="hidden"],
+  .turn[data-state="asked"] .answer,
+  .turn[data-state="answered"] .thinking {
+    display: none;
+  }
+
+  .turn[data-state="asked"] .ask {
+    animation: rise 0.35s ease both;
+  }
+
+  .turn[data-state="answered"] .answer > * {
+    animation: rise 0.45s ease both;
+  }
+
+  .turn[data-state="answered"] .answer > :nth-child(2) {
+    animation-delay: 0.25s;
+  }
+
+  .turn[data-state="answered"] .answer > :nth-child(3) {
+    animation-delay: 0.5s;
+  }
+
+  table {
+    display: table;
+    width: auto;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 1em;
+    overflow: visible;
+  }
+
+  th,
+  td {
+    padding: 0.5em 1.4em 0.5em 0.5em;
+    text-align: left;
+    white-space: nowrap;
+    border: 0;
+    border-bottom: 1px solid var(--s-line);
+    background: none;
+  }
+
+  th {
+    font-weight: 600;
+  }
+
+  .num {
+    text-align: right;
+  }
+
+  .composer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em;
+    padding: 1em 1.2em 0.8em;
+    border: 1px solid var(--s-line);
+    background: var(--s-bg);
+  }
+
+  .input {
+    min-height: 1.5em;
+  }
+
+  .typed:not(:empty) + .placeholder {
+    display: none;
+  }
+
+  .typed:not(:empty)::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    background: currentColor;
+  }
+
+  .placeholder,
+  .dim {
+    color: var(--s-dim);
+  }
+
+  .composer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1em;
+  }
+
+  .mode {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  .send {
+    display: grid;
+    place-items: center;
+    width: 2.2em;
+    height: 2.2em;
+    color: oklch(1 0 0);
+    background: var(--s-accent);
+  }
+
+  .chips {
+    display: flex;
+    gap: 0.5em;
+    margin-top: 0.8em;
+  }
+
+  .chips span {
+    padding: 0.15em 0.6em;
+    border: 1px solid var(--s-line);
+  }
+
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em;
+    padding: 1.6em 1.8em;
+    overflow: hidden;
+  }
+
+  .page > table {
+    width: 100%;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+  }
+
+  .toolbar.end {
+    justify-content: flex-end;
+  }
+
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.5em 0.8em;
+    color: var(--s-dim);
+    border: 1px solid var(--s-line);
+  }
+
+  .field.wide {
+    width: 16em;
+  }
+
+  .primary {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-left: auto;
+    padding: 0.5em 0.9em;
+    color: oklch(1 0 0);
+    background: var(--s-accent);
+  }
+
+  .primary.muted {
+    opacity: 0.55;
+  }
+
+  .badge,
+  .tag {
+    padding: 0.15em 0.55em;
+    background: var(--s-soft);
+  }
+
+  .tag {
+    background: none;
+    border: 1px solid var(--s-line);
+  }
+
+  .dots {
+    width: 1%;
+    color: var(--s-dim);
+  }
+
+  .dots .icon {
+    stroke-width: 3;
+  }
+
+  tfoot td {
+    font-weight: 600;
+    border-bottom: 0;
+  }
+
+  .page tfoot tr {
+    transition: background-color 0.5s;
+  }
+
+  .window[data-highlight] .page[data-for="payslips"] tfoot tr {
+    background: color-mix(in oklab, var(--s-accent) 10%, var(--s-bg));
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+
+  .entries tbody tr:first-child td {
+    border-bottom: 0;
+  }
+
+  .entries td[rowspan] {
+    vertical-align: top;
+  }
+
+  .page :is(tr, tbody) {
+    transition:
+      opacity 0.5s,
+      background-color 0.5s;
+  }
+
+  .window[data-highlight]
+    .page:is([data-for="clients"], [data-for="invoices"], [data-for="journal"])
+    tbody
+    :is(tr:not(.match)),
+  .window[data-highlight] .page[data-for="journal"] tbody:not(.match) {
+    opacity: 0.3;
+  }
+
+  .window[data-highlight] .page[data-for="journal"] tbody:not(.match) tr {
+    opacity: 1;
+  }
+
+  .window[data-highlight] .page tr.match,
+  .window[data-highlight] .page tbody.match {
+    background: color-mix(in oklab, var(--s-accent) 10%, var(--s-bg));
+  }
+
+  .window[data-highlight] .page[data-for="payslips"] tbody tr {
+    animation: rise 0.4s ease both;
+    animation-delay: calc(var(--i) * 0.15s);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .window[data-flight] {
+      overflow: visible;
+      background: transparent;
+      transform-style: preserve-3d;
+      animation: orbit var(--flight);
+    }
+
+    .window[data-flight]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--s-line);
+      background: color-mix(in oklab, var(--s-ink) 4%, var(--s-bg));
+      box-shadow: 0 2.5em 5em var(--s-shadow);
+      animation: plate var(--flight);
+    }
+
+    .window[data-flight] :is(.center, .chat) {
+      transform-style: preserve-3d;
+    }
+
+    .window[data-flight] .layer {
+      animation: lift var(--flight);
+    }
+
+    .window[data-flight] .composer {
+      --lift: translate3d(2em, 1.5em, 6em);
+      animation: lift var(--flight);
+    }
+
+    .window[data-flight] .bar {
+      --lift: translate3d(0, -3em, 15em);
+    }
+
+    .window[data-flight] .side {
+      --lift: translate3d(-3.5em, 0, 11em);
+    }
+
+    .window[data-flight] .center {
+      --lift: translate3d(5em, 2.5em, 19em);
+    }
+
+    .demo.paused .window,
+    .demo.paused .window *,
+    .demo.paused .window::before {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes orbit {
+    0%,
+    100% {
+      transform: none;
+    }
+    34% {
+      transform: translate3d(3em, 6em, -34em) rotateX(38deg) rotateY(-24deg) rotateZ(8deg);
+    }
+    67% {
+      transform: translate3d(3.6em, 6.2em, -34em) rotateX(43deg) rotateY(-30deg) rotateZ(10deg);
+    }
+  }
+
+  @keyframes lift {
+    0%,
+    100% {
+      transform: none;
+    }
+    32%,
+    68% {
+      transform: var(--lift);
+      box-shadow:
+        0 0 0 1px var(--s-line),
+        0 1.6em 2.4em var(--s-shadow);
+    }
+  }
+
+  @keyframes plate {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    28%,
+    72% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+</style>

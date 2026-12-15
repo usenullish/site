@@ -15,6 +15,89 @@ export type I18nHero = {
 
 export type I18nVideo = { label: string; description: string };
 
+export type I18nDemo = {
+  label: string;
+  description: string;
+  nav: {
+    assistant: string;
+    billing: string;
+    clients: string;
+    invoices: string;
+    banking: string;
+    bankAccounts: string;
+    payroll: string;
+    employees: string;
+    insurances: string;
+    payslips: string;
+    accounting: string;
+    journal: string;
+    balanceSheet: string;
+    incomeStatement: string;
+    accountLedger: string;
+    vat: string;
+    organization: string;
+    team: string;
+    settings: string;
+    migrations: string;
+  };
+  chat: { placeholder: string; readOnly: string; history: string; new: string };
+  turns: { question: string; thinking: string; answer: string[] }[];
+  labels: {
+    search: string;
+    all: string;
+    type: string;
+    name: string;
+    city: string;
+    email: string;
+    phone: string;
+    company: string;
+    individual: string;
+    createClient: string;
+    issueDate: string;
+    dueDate: string;
+    client: string;
+    status: string;
+    currency: string;
+    total: string;
+    remaining: string;
+    paidStatus: string;
+    createInvoice: string;
+    number: string;
+    amount: string;
+    iban: string;
+    balance: string;
+    reconciliation: string;
+    upToDate: string;
+    createBankAccount: string;
+    date: string;
+    reference: string;
+    account: string;
+    description: string;
+    debit: string;
+    credit: string;
+    invoicePayment: string;
+    invoiceOpening: string;
+    createEntry: string;
+    employee: string;
+    title: string;
+    paidOn: string;
+    bank: string;
+    receivable: string;
+    services: string;
+    rent: string;
+    lastName: string;
+    firstName: string;
+    employment: string;
+    since: string;
+    addEmployee: string;
+    dates: string;
+    gross: string;
+    toPay: string;
+    payslipPaid: string;
+    generatePayslips: string;
+  };
+};
+
 export type I18nBuild = {
   label: string;
   title: string;
@@ -91,6 +174,7 @@ export interface I18n {
   nav: I18nNav;
   hero: I18nHero;
   video: I18nVideo;
+  demo: I18nDemo;
   build: I18nBuild;
   boring: I18nBoring;
   lessBoring: I18nLessBoring;

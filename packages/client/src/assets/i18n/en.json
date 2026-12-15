@@ -24,6 +24,118 @@
     "label": "Demo of the nullish assistant",
     "description": "In the nullish app, the assistant is asked three questions about the company's books: how much a client paid this year, what is left on the bank account, and how much VAT is owed for 2026. It answers each one with figures taken from the accounting: the client's paid invoices, the bank balance with money in and out since the start of the year, and the VAT due under the net rate method."
   },
+  "demo": {
+    "label": "Demo of the nullish app",
+    "description": "A tour of the nullish app. The assistant is asked how much a client paid this year, what is left on the bank account and how much goes to salaries in November, and answers each question with figures from the accounting. In between, the app shows the clients and their invoices, the bank accounts and the journal, the employees and their payslips.",
+    "nav": {
+      "assistant": "Assistant",
+      "billing": "Billing",
+      "clients": "Clients",
+      "invoices": "Invoices",
+      "banking": "Banking",
+      "bankAccounts": "Bank accounts",
+      "payroll": "Payroll",
+      "employees": "Employees",
+      "insurances": "Insurances",
+      "payslips": "Payslips",
+      "accounting": "Accounting",
+      "journal": "Journal",
+      "balanceSheet": "Balance sheet",
+      "incomeStatement": "Income statement",
+      "accountLedger": "Account ledger",
+      "vat": "VAT declaration",
+      "organization": "Organization",
+      "team": "Team",
+      "settings": "Settings",
+      "migrations": "Migrations"
+    },
+    "chat": {
+      "placeholder": "Ask about {organization}, e.g. which invoices are still open?",
+      "readOnly": "Read only",
+      "history": "History",
+      "new": "New"
+    },
+    "turns": [
+      {
+        "question": "How much did Chocolaterie Lumière pay us this year?",
+        "thinking": "Checking the invoices…",
+        "answer": [
+          "Chocolaterie Lumière SA paid **CHF 9'080.40** this year, for two invoices:",
+          "Nothing is left open on their side."
+        ]
+      },
+      {
+        "question": "What’s left on the bank account?",
+        "thinking": "Checking the bank…",
+        "answer": [
+          "The bank account (1020) holds **CHF 39'582.25**.",
+          "That’s CHF 57'727.65 in and CHF 18'145.40 out since the beginning of the year."
+        ]
+      },
+      {
+        "question": "How much are we paying in salaries for November?",
+        "thinking": "Looking it up…",
+        "answer": [
+          "In November, the three payslips add up to **CHF 19'100.00** gross.",
+          "After deductions, CHF 16'868.40 is paid out to the team."
+        ]
+      }
+    ],
+    "labels": {
+      "search": "Search",
+      "all": "All",
+      "type": "Type",
+      "name": "Name",
+      "city": "City",
+      "email": "Email",
+      "phone": "Phone",
+      "company": "Company",
+      "individual": "Individual",
+      "createClient": "Create a client",
+      "issueDate": "Issue date",
+      "dueDate": "Due date",
+      "client": "Client",
+      "status": "Status",
+      "currency": "Currency",
+      "total": "Total",
+      "remaining": "Remaining",
+      "paidStatus": "Paid",
+      "createInvoice": "Create an invoice",
+      "number": "Number",
+      "amount": "Amount",
+      "iban": "IBAN",
+      "balance": "Balance",
+      "reconciliation": "Reconciliation",
+      "upToDate": "Up to date",
+      "createBankAccount": "Create bank account",
+      "date": "Date",
+      "reference": "Reference",
+      "account": "Account",
+      "description": "Description",
+      "debit": "Debit",
+      "credit": "Credit",
+      "invoicePayment": "Invoice payment",
+      "invoiceOpening": "Invoice opening",
+      "createEntry": "Create a new entry",
+      "employee": "Employee",
+      "title": "Title",
+      "paidOn": "Paid on",
+      "bank": "Bank",
+      "receivable": "Accounts receivable",
+      "services": "Income from services",
+      "rent": "Rent",
+      "lastName": "Last name",
+      "firstName": "First name",
+      "employment": "Employment",
+      "since": "{workload} since {date}",
+      "addEmployee": "Add an employee",
+      "dates": "Dates",
+      "gross": "Gross",
+      "toPay": "To pay",
+      "payslipPaid": "Paid",
+      "generatePayslips": "Generate payslips"
+    }
+  },
   "build": {
     "label": "the DIY part",
     "title": "And made it plug-and-play.",
