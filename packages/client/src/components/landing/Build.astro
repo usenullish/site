@@ -2,107 +2,198 @@
 import Section from "./Section.astro";
 import { i18n } from "../i18n/i18n.ts";
 
-const { build, hero } = i18n(Astro.currentLocale);
-const { steps } = build;
-const sketches = ["api", "payment", "mcp"] as const;
+const { lang, build, hero } = i18n(Astro.currentLocale);
+const { steps, target } = build;
+
+const vat = new Intl.NumberFormat(`${lang}-CH`, {
+  style: "currency",
+  currency: "CHF",
+  maximumFractionDigits: 0,
+}).format(3345);
+
+const starts = [166, 500, 834];
+const ends = [380, 500, 620];
+const wires = starts.map((start, index) => {
+  const end = ends[index] ?? start;
+  return `M${start} 0 C${start} 60 ${end} 40 ${end} 100`;
+});
 ---
 
 <Section label={build.label} title={build.title} punchline={build.punchline}>
-  <ol class="steps" data-build-steps>
-    {steps.map(({ title, text }, index) => (
-      <li class={`step step-${index + 1}`}>
-        <div class="sketch" aria-hidden="true">
-          {sketches[index] === "api" && (
-            <div class="lines">
-              <code class="cue">
+  <div class="flow" data-build-flow>
+    <ol class="sources">
+      {steps.map(({ title, text, source }, index) => (
+        <li class={`source source-${index + 1}`}>
+          <h3>
+            <span class="number" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>{" "}
+            {title}
+          </h3>
+          <p class="text">{text}</p>
+
+          <div class="node" aria-hidden="true">
+            <span class="kind">{source}</span>
+            {index === 0 && (
+              <code>
                 <span class="accent">POST</span> /invoices
               </code>
-              <code class="result muted">
-                <span class="accent">201</span> #42 · CHF 3’600.00
+            )}
+            {index === 1 && (
+              <code>
+                <span class="muted">CHF</span> +3’600.00
               </code>
-            </div>
-          )}
+            )}
+            {index === 2 && <code class="ask">{hero.assistant.question}</code>}
+          </div>
+        </li>
+      ))}
+    </ol>
 
-          {sketches[index] === "payment" && (
-            <div class="lines">
-              <p class="cue amount">
-                <span class="currency">CHF</span> +3’600.00
-              </p>
-              <code class="result muted">
-                RF47 9X2K 81QZ T07M <span class="accent">→ #42</span>
-              </code>
-            </div>
-          )}
+    <svg class="wires" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      {wires.map((d, index) => (
+        <g class={`wire wire-${index + 1}`}>
+          <path class="base" d={d} />
+          <path class="glow" d={d} pathLength="1" />
+        </g>
+      ))}
+    </svg>
 
-          {sketches[index] === "mcp" && (
-            <div class="lines">
-              <p class="cue ask">{hero.assistant.question}</p>
-              <code class="result muted">
-                <span class="accent">→</span> CHF 1’284.60
-              </code>
-            </div>
-          )}
-        </div>
-
-        <div class="rail">
-          <span class="number" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </div>
-
-        <h3>{title}</h3>
-        <p class="text">{text}</p>
-      </li>
-    ))}
-  </ol>
+    <div class="target" aria-hidden="true">
+      <p class="head">
+        <span>
+          nu<span class="accent">//</span>ish
+        </span>
+        <span class="muted">{target}</span>
+      </p>
+      <code class="result result-1">
+        <span class="accent">201</span> #42 · CHF 3’600.00
+      </code>
+      <code class="result result-2">
+        RF47 9X2K 81QZ T07M <span class="accent">→ #42</span>
+      </code>
+      <code class="result result-3">
+        <span class="accent">→</span> {vat}
+      </code>
+    </div>
+  </div>
 </Section>
 
 <script>
-  const steps = document.querySelector<HTMLOListElement>("[data-build-steps]");
+  const flow = document.querySelector<HTMLElement>("[data-build-flow]");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (steps !== null && !reduced) {
-    const items = [...steps.querySelectorAll<HTMLLIElement>(".step")];
+  if (flow !== null && !reduced) {
+    const count = 3;
+    const narrow = window.matchMedia("(max-width: 49.99rem)");
+    const sources = [...flow.querySelectorAll<HTMLElement>(".source")];
+    const target = flow.querySelector<HTMLElement>(".target");
     const clamp = (value: number) => Math.min(Math.max(value, 0), 1);
 
+    let index = 0;
+    let visible = false;
+    let timer: ReturnType<typeof setInterval> | undefined;
     let frame = 0;
 
-    steps.classList.add("scripted");
+    const dot = (element: Element) => {
+      const { top } = element.getBoundingClientRect();
+      const offset = parseFloat(getComputedStyle(element, "::before").top);
+      return top + (Number.isNaN(offset) ? 0 : offset);
+    };
 
-    const update = () => {
-      const { top } = steps.getBoundingClientRect();
-      const progress = clamp((window.innerHeight * 0.75 - top) / (window.innerHeight * 0.4));
+    const step = () => {
+      flow.dataset.active = String(index + 1);
+      index = (index + 1) % count;
+    };
 
-      items.forEach((item, i) => {
-        const value = clamp(progress * items.length - i);
+    const stop = () => {
+      clearInterval(timer);
+      timer = undefined;
+    };
 
-        item.style.setProperty("--progress", String(value));
+    const play = () => {
+      if (timer === undefined) {
+        step();
+        timer = setInterval(step, 2600);
+      }
+    };
 
-        if (value >= 0.6) {
-          item.classList.add("shown");
-        }
+    const follow = () => {
+      const line = window.innerHeight * 0.6;
+      const stops = [...sources, target].filter((element) => element !== null).map(dot);
 
-        if (progress === 0) {
-          item.classList.remove("shown");
+      let active = 0;
+
+      sources.forEach((source, i) => {
+        const from = stops[i] ?? 0;
+        const to = stops[i + 1] ?? from;
+        const fill = clamp((line - from) / Math.max(to - from, 1));
+
+        source.style.setProperty("--fill", String(fill));
+
+        if (line >= from) {
+          active = i + 1;
         }
       });
+
+      if (active === 0) {
+        delete flow.dataset.active;
+        return;
+      }
+
+      flow.dataset.active = String(active);
+      flow.toggleAttribute("data-arrived", line >= (stops[stops.length - 1] ?? Infinity));
     };
 
     const onScroll = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
+      frame = requestAnimationFrame(follow);
     };
 
-    update();
+    const apply = () => {
+      stop();
+      window.removeEventListener("scroll", onScroll);
+      delete flow.dataset.active;
+      flow.removeAttribute("data-arrived");
+      sources.forEach((source) => source.style.removeProperty("--fill"));
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+      if (narrow.matches) {
+        window.addEventListener("scroll", onScroll, { passive: true });
+        follow();
+        return;
+      }
+
+      if (visible) {
+        play();
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+
+      if (narrow.matches) {
+        return;
+      }
+
+      if (visible) {
+        play();
+        return;
+      }
+
+      stop();
+    });
+
+    observer.observe(flow);
+    narrow.addEventListener("change", apply);
+    apply();
 
     document.addEventListener(
       "astro:before-swap",
       () => {
+        stop();
+        observer.disconnect();
         window.removeEventListener("scroll", onScroll);
-        window.removeEventListener("resize", onScroll);
+        narrow.removeEventListener("change", apply);
       },
       { once: true },
     );
@@ -110,56 +201,22 @@ const sketches = ["api", "payment", "mcp"] as const;
 </script>
 
 <style>
-  @property --progress {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 1;
+  .flow {
+    margin-block-start: 3rem;
   }
 
-  .steps {
+  .sources {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.5rem;
-    margin: 1.5rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .step {
+  .source {
     display: flex;
     flex-direction: column;
-  }
-
-  .rail {
-    position: relative;
-    margin-block-end: 1.5rem;
-    border-block-start: var(--layout-section-border);
-  }
-
-  .rail::before {
-    content: "";
-    position: absolute;
-    inset-block-start: -1px;
-    inset-inline: 0;
-    height: 1px;
-    background: var(--sl-color-accent);
-    transform: scaleX(var(--progress));
-    transform-origin: left;
-  }
-
-  .number {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    translate: 0 -50%;
-    padding-inline-end: 0.5rem;
-    background: var(--sl-color-bg);
-    color: var(--sl-color-text-accent);
-    font-family: var(--__sl-font-mono);
-    font-size: var(--sl-text-xs);
-    font-weight: 700;
-    line-height: 1;
-    z-index: 1;
   }
 
   h3 {
@@ -169,27 +226,31 @@ const sketches = ["api", "payment", "mcp"] as const;
     font-weight: 600;
   }
 
+  .number {
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-xs);
+    font-weight: 700;
+    vertical-align: middle;
+  }
+
   .text {
-    margin: 0.5rem 0 0;
+    margin: 0.5rem 0 1.5rem;
     color: var(--sl-color-gray-2);
     font-size: var(--sl-text-sm);
   }
 
-  .sketch {
-    display: grid;
-    place-items: end start;
-    min-height: 4.25rem;
-    margin-block-end: 2rem;
-  }
-
-  .lines {
+  .node {
     display: grid;
     gap: 0.5rem;
-    width: 100%;
+    margin-block-start: auto;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    transition: border-color 0.4s ease;
   }
 
-  .lines p {
-    margin: 0;
+  .kind {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
   }
 
   code {
@@ -199,6 +260,8 @@ const sketches = ["api", "payment", "mcp"] as const;
     font-size: var(--sl-text-xs);
     color: var(--sl-color-white);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .muted {
@@ -209,54 +272,151 @@ const sketches = ["api", "payment", "mcp"] as const;
     color: var(--sl-color-text-accent);
   }
 
-  .scripted .cue,
-  .scripted .result {
-    opacity: 0;
-    translate: 0 0.5rem;
-    transition:
-      opacity 0.4s ease,
-      translate 0.4s ease;
+  .wires {
+    display: none;
+    width: 100%;
+    height: 5rem;
+    overflow: visible;
   }
 
-  .scripted .shown .cue,
-  .scripted .shown .result {
-    opacity: 1;
-    translate: 0;
+  .wires path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1;
   }
 
-  .amount {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    color: var(--sl-color-white);
-    font-size: var(--sl-text-3xl);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1;
+  .base {
+    stroke: var(--sl-color-gray-5);
   }
 
-  .amount .currency {
-    font-size: var(--sl-text-sm);
-    font-weight: 400;
-    letter-spacing: 0;
-    color: var(--sl-color-gray-3);
+  .glow {
+    stroke: var(--sl-color-accent);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.9s ease;
   }
 
-  .ask {
-    padding: 0.5rem 0.75rem;
+  .target {
+    display: grid;
+    gap: 0.6rem;
+    margin-block-start: 2.5rem;
+    padding: 1rem 1.25rem;
     border: 1px solid var(--sl-color-gray-5);
-    font-family: var(--__sl-font-mono);
-    font-size: var(--sl-text-xs);
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 0.25rem;
     color: var(--sl-color-white);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-weight: 600;
+  }
+
+  .head .muted {
+    font-size: var(--sl-text-xs);
+    font-weight: 400;
+  }
+
+  .result {
+    transition: opacity 0.4s ease;
+  }
+
+  .flow[data-active] .result {
+    opacity: 0.35;
+  }
+
+  .flow[data-active="1"] :is(.source-1 .node),
+  .flow[data-active="2"] :is(.source-2 .node),
+  .flow[data-active="3"] :is(.source-3 .node) {
+    border-color: var(--sl-color-accent);
+  }
+
+  .flow[data-active="1"] .wire-1 .glow,
+  .flow[data-active="2"] .wire-2 .glow,
+  .flow[data-active="3"] .wire-3 .glow {
+    stroke-dashoffset: 0;
+  }
+
+  .flow[data-active="1"] .result-1,
+  .flow[data-active="2"] .result-2,
+  .flow[data-active="3"] .result-3 {
+    opacity: 1;
+  }
+
+  @media (max-width: 49.99rem) {
+    .flow {
+      padding-inline-start: 1.5rem;
+    }
+
+    .source,
+    .target {
+      position: relative;
+    }
+
+    .source::before,
+    .target::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0.55rem;
+      inset-inline-start: calc(-1.5rem - 3px);
+      width: 7px;
+      height: 7px;
+      background: var(--sl-color-bg);
+      border: 1px solid var(--sl-color-gray-4);
+      z-index: 1;
+      transition:
+        background-color 0.4s ease,
+        border-color 0.4s ease;
+    }
+
+    .target::before {
+      inset-block-start: 1.35rem;
+    }
+
+    .source::after {
+      content: "";
+      position: absolute;
+      inset-block: 0.55rem calc(-2.5rem - 0.55rem);
+      inset-inline-start: -1.5rem;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        var(--sl-color-accent) calc(var(--fill, 0) * 100%),
+        var(--sl-color-gray-5) 0
+      );
+    }
+
+    .source:last-child::after {
+      inset-block-end: calc(-2.5rem - 1.35rem);
+    }
+
+    .flow[data-active="1"] .source-1::before,
+    .flow[data-active="2"] .source-2::before,
+    .flow[data-active="3"] .source-3::before,
+    .flow[data-arrived] .target::before {
+      background: var(--sl-color-accent);
+      border-color: var(--sl-color-accent);
+    }
+
+    .flow[data-arrived] .result {
+      opacity: 1;
+    }
   }
 
   @media (min-width: 50rem) {
-    .steps {
+    .sources {
       grid-template-columns: repeat(3, 1fr);
       gap: 2rem;
+    }
+
+    .wires {
+      display: block;
+    }
+
+    .target {
+      width: 40%;
+      margin: 0 auto;
     }
   }
 </style>
