@@ -14,7 +14,8 @@
     "i18n": "node ./scripts/i18n.ts && oxfmt src/components/i18n/i18n.types.ts"
   },
   "dependencies": {
-    "@fontsource-variable/jetbrains-mono": "^5.3.0"
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@lucide/astro": "^1.91.0"
   },
   "devDependencies": {
     "@astrojs/markdoc": "^2.1.3",
