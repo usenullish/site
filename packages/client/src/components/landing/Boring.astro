@@ -12,19 +12,11 @@ const { groups } = boring;
       <div class="group">
         <dt>{name}</dt>
         <dd>
-          {items.map((item, i) => (
-            <Fragment>
-              {i > 0 && (
-                <Fragment>
-                  {" "}
-                  <span class="slashes" aria-hidden="true">
-                    {"/"}
-                  </span>{" "}
-                </Fragment>
-              )}
-              <span class="item">{item}</span>
-            </Fragment>
-          ))}
+          <ul class="tags">
+            {items.map((item) => (
+              <li class="tag">{item}</li>
+            ))}
+          </ul>
         </dd>
       </div>
     ))}
@@ -40,7 +32,7 @@ const { groups } = boring;
 
   .group {
     display: grid;
-    gap: 0.25rem;
+    gap: 0.5rem;
   }
 
   dt {
@@ -50,21 +42,31 @@ const { groups } = boring;
 
   dd {
     margin: 0;
-    color: var(--sl-color-gray-2);
   }
 
-  .groups .slashes {
-    color: var(--sl-color-text-accent);
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag {
+    margin: 0;
+    padding: 0.15rem 0.6rem;
+    color: var(--sl-color-gray-2);
+    background: color-mix(in oklab, var(--sl-color-white) 7%, var(--sl-color-bg));
+    font-size: var(--sl-text-sm);
+    white-space: nowrap;
   }
 
   @media (min-width: 50rem) {
-    .item {
-      white-space: nowrap;
-    }
-
     .groups {
       grid-template-columns: max-content 1fr;
-      gap: 1rem 2rem;
+      align-items: baseline;
+      gap: 1.25rem 2rem;
     }
 
     .group {
