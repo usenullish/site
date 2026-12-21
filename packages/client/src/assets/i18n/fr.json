@@ -439,7 +439,7 @@
         "MCP + API",
         "1 organisation",
         "3 utilisateurs",
-        "5 employés"
+        "5 collaborateurs"
       ],
       "action": "Devenir testeur"
     },
@@ -452,7 +452,7 @@
         "Support prioritaire",
         "Jusqu’à 10 organisations",
         "Jusqu’à 50 utilisateurs",
-        "Jusqu’à 100 employés"
+        "Jusqu’à 100 collaborateurs"
       ],
       "action": "Demander mon instance"
     },
