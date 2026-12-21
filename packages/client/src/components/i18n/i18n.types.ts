@@ -158,6 +158,7 @@ export type I18nFooter = {
   billing: string;
   templates: string;
   banking: string;
+  payroll: string;
   accounting: string;
   developers: string;
   selfHosting: string;
