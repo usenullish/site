@@ -58,10 +58,10 @@
     },
     "turns": [
       {
-        "question": "Quanto ci ha pagato Chocolaterie Lumière quest’anno?",
+        "question": "Quanto ci ha pagato Studio Nebbia quest’anno?",
         "thinking": "Guardo le fatture…",
         "answer": [
-          "Chocolaterie Lumière SA ha pagato **CHF 9'080.40** quest’anno, per due fatture:",
+          "Studio Nebbia Sagl ha pagato **CHF 9'080.40** quest’anno, per due fatture:",
           "Da parte loro non resta niente di aperto."
         ]
       },

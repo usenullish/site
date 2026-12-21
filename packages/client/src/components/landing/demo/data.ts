@@ -18,10 +18,20 @@ import {
   UsersRound,
 } from "@lucide/astro";
 import type { I18nDemo } from "../../i18n/i18n.types.ts";
+import type { Languages } from "../../i18n/languages.ts";
 
 export const organization = "Studio Alpenglow GmbH";
 
-export const client = "Chocolaterie Lumière SA";
+const VELO = "Velo Rapido AG";
+const CHOCOLATERIE = "Chocolaterie Lumière SA";
+const NEBBIA = "Studio Nebbia Sagl";
+
+export const selectedClient: Record<Languages, string> = {
+  en: VELO,
+  de: VELO,
+  fr: CHOCOLATERIE,
+  it: NEBBIA,
+};
 
 export const clients = [
   {
@@ -39,21 +49,21 @@ export const clients = [
     phone: "+41 79 000 00 05",
   },
   {
-    name: client,
+    name: CHOCOLATERIE,
     company: true,
     city: "Lausanne",
     email: "info@lumiere.example",
     phone: "+41 21 000 00 02",
   },
   {
-    name: "Studio Nebbia Sagl",
+    name: NEBBIA,
     company: true,
     city: "Lugano",
     email: "ciao@nebbia.example",
     phone: "+41 91 000 00 04",
   },
   {
-    name: "Velo Rapido AG",
+    name: VELO,
     company: true,
     city: "Bern",
     email: "office@velorapido.example",
@@ -61,14 +71,18 @@ export const clients = [
   },
 ];
 
-export const invoices = [
-  { issued: "01.10.2026", due: "31.10.2026", client, total: 1297.2 },
-  { issued: "18.08.2026", due: "17.09.2026", client: "Studio Nebbia Sagl", total: 2486.3 },
-  { issued: "02.06.2026", due: "02.07.2026", client: "Velo Rapido AG", total: 10269.5 },
-  { issued: "20.04.2026", due: "20.05.2026", client: "Anna Muster", total: 702.65 },
-  { issued: "03.03.2026", due: "02.04.2026", client, total: 7783.2 },
-  { issued: "15.01.2026", due: "14.02.2026", client: "Alpenblick Design GmbH", total: 5188.8 },
-];
+export const invoices = ({ client }: { client: string }) => {
+  const [second, third] = [NEBBIA, VELO, CHOCOLATERIE].filter((name) => name !== client);
+
+  return [
+    { issued: "01.10.2026", due: "31.10.2026", client, total: 1297.2 },
+    { issued: "18.08.2026", due: "17.09.2026", client: second, total: 2486.3 },
+    { issued: "02.06.2026", due: "02.07.2026", client: third, total: 10269.5 },
+    { issued: "20.04.2026", due: "20.05.2026", client: "Anna Muster", total: 702.65 },
+    { issued: "03.03.2026", due: "02.04.2026", client, total: 7783.2 },
+    { issued: "15.01.2026", due: "14.02.2026", client: "Alpenblick Design GmbH", total: 5188.8 },
+  ];
+};
 
 export const paid = [
   { title: "Website redesign", date: "25.03.2026", amount: 7783.2 },

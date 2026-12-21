@@ -58,10 +58,10 @@
     },
     "turns": [
       {
-        "question": "Wie viel hat uns Chocolaterie Lumière dieses Jahr bezahlt?",
+        "question": "Wie viel hat uns Velo Rapido dieses Jahr bezahlt?",
         "thinking": "Ich schaue die Rechnungen an…",
         "answer": [
-          "Chocolaterie Lumière SA hat dieses Jahr **CHF 9'080.40** bezahlt, für zwei Rechnungen:",
+          "Velo Rapido AG hat dieses Jahr **CHF 9'080.40** bezahlt, für zwei Rechnungen:",
           "Bei ihnen ist nichts mehr offen."
         ]
       },
