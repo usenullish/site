@@ -29,6 +29,7 @@ export type I18nDemo = {
     employees: string;
     insurances: string;
     payslips: string;
+    salaryDeclaration: string;
     accounting: string;
     journal: string;
     balanceSheet: string;

@@ -3,6 +3,7 @@ import {
   Banknote,
   BookOpen,
   DatabaseArrowUp,
+  FileCheck,
   FileText,
   IdCard,
   Landmark,
@@ -117,6 +118,7 @@ export const sidebar = ({
       { id: "employees", icon: IdCard, label: n.employees },
       { id: "insurances", icon: ShieldCheck, label: n.insurances },
       { id: "payslips", icon: Banknote, label: n.payslips },
+      { id: "salary-declaration", icon: FileCheck, label: n.salaryDeclaration },
     ],
   },
   {
