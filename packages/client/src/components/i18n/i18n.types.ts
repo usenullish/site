@@ -137,6 +137,7 @@ export type I18nPricing = {
   perMonthBilledYearly: string;
   customPricing: string;
   vatExcluded: string;
+  payrollNotCertified: string;
   cloud: { description: string; features: string[]; action: string };
   instance: { description: string; features: string[]; action: string };
   onPrem: { description: string; features: string[]; action: string };

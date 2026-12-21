@@ -397,6 +397,7 @@
     "perMonthBilledYearly": "/ mese, fatturato annualmente",
     "customPricing": "Prezzo su misura",
     "vatExcluded": "Tutti i prezzi IVA esclusa.",
+    "payrollNotCertified": "Gestione degli stipendi non certificata Swissdec.",
     "cloud": {
       "description": "Tutto ciò che ti serve, ospitato da noi.",
       "features": [
@@ -404,10 +405,12 @@
         "Fatture",
         "Banca",
         "IVA",
+        "Stipendi",
         "Assistente IA",
         "MCP + API",
         "1 organizzazione",
-        "3 utenti"
+        "3 utenti",
+        "5 collaboratori"
       ],
       "action": "Diventa tester"
     },
@@ -419,7 +422,8 @@
         "Dominio personalizzato",
         "Supporto prioritario",
         "Fino a 10 organizzazioni",
-        "Fino a 100 utenti"
+        "Fino a 100 utenti",
+        "Fino a 100 collaboratori"
       ],
       "action": "Richiedi la mia istanza"
     },

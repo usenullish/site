@@ -93,7 +93,9 @@ const onPrem = { ...plans.onPrem, ...pricing.onPrem };
     </article>
   </div>
 
-  <p class="vat">{pricing.vatExcluded}</p>
+  <p class="vat">
+    {pricing.vatExcluded} {pricing.payrollNotCertified}
+  </p>
 </div>
 
 <style>

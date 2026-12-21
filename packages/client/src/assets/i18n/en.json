@@ -397,6 +397,7 @@
     "perMonthBilledYearly": "/ month, billed yearly",
     "customPricing": "Custom pricing",
     "vatExcluded": "All prices excluding VAT.",
+    "payrollNotCertified": "Payroll not certified by Swissdec.",
     "cloud": {
       "description": "Everything you need, hosted by us.",
       "features": [
@@ -404,10 +405,12 @@
         "Invoices",
         "Banking",
         "VAT",
+        "Payroll",
         "AI assistant",
         "MCP + API",
         "1 organization",
-        "3 users"
+        "3 users",
+        "5 employees"
       ],
       "action": "Become a tester"
     },
@@ -419,7 +422,8 @@
         "Custom domain",
         "Priority support",
         "Up to 10 organizations",
-        "Up to 100 users"
+        "Up to 100 users",
+        "Up to 100 employees"
       ],
       "action": "Request my instance"
     },
