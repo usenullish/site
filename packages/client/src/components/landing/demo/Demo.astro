@@ -14,13 +14,13 @@ import {
 } from "@lucide/astro";
 import { i18n } from "../../i18n/i18n.ts";
 import {
-  client,
   clients,
   employees,
   invoices,
   journal,
   organization,
   paid,
+  selectedClient,
   sidebar,
   views as screens,
 } from "./data.ts";
@@ -43,6 +43,7 @@ const fill = (text: string, values: Record<string, string>) =>
 const strong = (text: string) => text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 const initials = (first: string, last: string) => `${first[0]}${last[0]}`;
 
+const client = selectedClient[lang];
 const navigation = sidebar({ nav: n });
 const views = screens({ nav: n, month });
 const entries = journal({ labels: t });
@@ -242,7 +243,7 @@ const entries = journal({ labels: t });
               </tr>
             </thead>
             <tbody>
-              {invoices.map(({ issued, due, client: name, total }) => (
+              {invoices({ client }).map(({ issued, due, client: name, total }) => (
                 <tr class:list={{ match: name === client }}>
                   <td>{date(issued)}</td>
                   <td>{date(due)}</td>

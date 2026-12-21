@@ -58,10 +58,10 @@
     },
     "turns": [
       {
-        "question": "How much did Chocolaterie Lumière pay us this year?",
+        "question": "How much did Velo Rapido pay us this year?",
         "thinking": "Checking the invoices…",
         "answer": [
-          "Chocolaterie Lumière SA paid **CHF 9'080.40** this year, for two invoices:",
+          "Velo Rapido AG paid **CHF 9'080.40** this year, for two invoices:",
           "Nothing is left open on their side."
         ]
       },
