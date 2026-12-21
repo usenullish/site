@@ -26,7 +26,7 @@ const locales = {
 
 const title = "nullish";
 const description =
-  "Invoicing, banking and accounting. With an AI assistant. Open-source, self-hostable.";
+  "Invoicing, banking, payroll and accounting. With an AI assistant. Open-source, self-hostable.";
 
 export default defineConfig({
   site: "https://nullish.ch",
