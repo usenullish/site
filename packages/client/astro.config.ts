@@ -215,6 +215,7 @@ The documentation also exists in German, French and Italian under \`/de/\`, \`/f
             { slug: "learn/double-entry-bookkeeping" },
             { slug: "learn/year-end-closing" },
             { slug: "learn/vat-methods" },
+            { slug: "learn/payroll" },
           ],
         },
         {
