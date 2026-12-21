@@ -173,6 +173,10 @@
         "items": ["import", "rapprochement"]
       },
       {
+        "name": "Salaires",
+        "items": ["collaborateurs", "assurances", "décomptes de salaire", "certificats de salaire"]
+      },
+      {
         "name": "Comptabilité",
         "items": [
           "partie double",
@@ -236,6 +240,10 @@
     }
   ],
   "features": {
+    "payrollNotCertified": {
+      "link": "Sans certification",
+      "text": "Swissdec."
+    },
     "groups": [
       {
         "name": "Facturation",
@@ -264,6 +272,27 @@
           {
             "title": "Rapprochement",
             "text": "Les paiements par QR-facture sont automatiquement associés à leur facture."
+          }
+        ]
+      },
+      {
+        "name": "Salaires",
+        "items": [
+          {
+            "title": "Collaborateurs",
+            "text": "Leurs données, leur emploi et leur salaire, au même endroit."
+          },
+          {
+            "title": "Cotisations sociales",
+            "text": "AVS, AC, CAF, LAA, IJM et LPP, incluses dans chaque décompte."
+          },
+          {
+            "title": "Décomptes de salaire",
+            "text": "Crée les décomptes de toute l’équipe en une fois, contrôle-les et paie. Tout est comptabilisé dans ton journal."
+          },
+          {
+            "title": "Fin d’année",
+            "text": "Les certificats de salaire de ton équipe et les chiffres pour tes déclarations."
           }
         ]
       },

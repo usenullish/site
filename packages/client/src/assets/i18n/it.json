@@ -173,6 +173,10 @@
         "items": ["importazione", "riconciliazione"]
       },
       {
+        "name": "Stipendi",
+        "items": ["collaboratori", "assicurazioni", "buste paga", "certificati di salario"]
+      },
+      {
         "name": "Contabilità",
         "items": [
           "partita doppia",
@@ -236,6 +240,10 @@
     }
   ],
   "features": {
+    "payrollNotCertified": {
+      "link": "Senza certificazione",
+      "text": "Swissdec."
+    },
     "groups": [
       {
         "name": "Fatturazione",
@@ -264,6 +272,27 @@
           {
             "title": "Riconciliazione",
             "text": "I pagamenti con QR-fattura sono abbinati automaticamente alla loro fattura."
+          }
+        ]
+      },
+      {
+        "name": "Stipendi",
+        "items": [
+          {
+            "title": "Collaboratori",
+            "text": "I loro dati, il loro impiego e il loro salario, tutto in un unico posto."
+          },
+          {
+            "title": "Contributi sociali",
+            "text": "AVS, AD, CAF, LAINF, IGM e LPP, inclusi in ogni busta paga."
+          },
+          {
+            "title": "Buste paga",
+            "text": "Crea le buste paga di tutto il team in una volta, controllale e paga. Tutto viene registrato nel tuo giornale."
+          },
+          {
+            "title": "Fine anno",
+            "text": "I certificati di salario per il tuo team e le cifre per le dichiarazioni dei salari."
           }
         ]
       },

@@ -123,7 +123,10 @@ export type I18nLessBoring = {
 
 export type I18nSwiss = { title: string; text: string }[];
 
-export type I18nFeatures = { groups: { name: string; items: { title: string; text: string }[] }[] };
+export type I18nFeatures = {
+  payrollNotCertified: { link: string; text: string };
+  groups: { name: string; items: { title: string; text: string }[] }[];
+};
 
 export type I18nContact = {
   label: { name: string; email: string; company: string; message: string };
