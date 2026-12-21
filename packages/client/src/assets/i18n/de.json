@@ -178,6 +178,10 @@
         "items": ["Import", "Abgleich"]
       },
       {
+        "name": "Löhne",
+        "items": ["Mitarbeitende", "Versicherungen", "Lohnabrechnungen", "Lohnausweise"]
+      },
+      {
         "name": "Buchhaltung",
         "items": [
           "Doppelte Buchhaltung",
@@ -241,6 +245,10 @@
     }
   ],
   "features": {
+    "payrollNotCertified": {
+      "link": "Nicht zertifiziert",
+      "text": "durch Swissdec."
+    },
     "groups": [
       {
         "name": "Rechnungsstellung",
@@ -269,6 +277,27 @@
           {
             "title": "Abgleich",
             "text": "Zahlungen per QR-Rechnung werden automatisch der passenden Rechnung zugeordnet."
+          }
+        ]
+      },
+      {
+        "name": "Löhne",
+        "items": [
+          {
+            "title": "Mitarbeitende",
+            "text": "Ihre Angaben, ihre Anstellung und ihr Lohn, alles an einem Ort."
+          },
+          {
+            "title": "Sozialabgaben",
+            "text": "AHV, ALV, FAK, UVG, KTG und BVG, auf jeder Lohnabrechnung enthalten."
+          },
+          {
+            "title": "Lohnabrechnungen",
+            "text": "Erstelle die Lohnabrechnungen für alle auf einmal, prüfe sie und zahl die Löhne aus. Alles wird in deinem Journal verbucht."
+          },
+          {
+            "title": "Jahresende",
+            "text": "Lohnausweise für dein Team und die Zahlen für deine Lohndeklarationen."
           }
         ]
       },

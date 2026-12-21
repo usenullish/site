@@ -173,6 +173,10 @@
         "items": ["import", "reconciliation"]
       },
       {
+        "name": "Payroll",
+        "items": ["employees", "insurances", "payslips", "salary certificates"]
+      },
+      {
         "name": "Accounting",
         "items": [
           "double-entry",
@@ -236,6 +240,10 @@
     }
   ],
   "features": {
+    "payrollNotCertified": {
+      "link": "Not certified",
+      "text": "by Swissdec."
+    },
     "groups": [
       {
         "name": "Billing",
@@ -264,6 +272,27 @@
           {
             "title": "Reconciliation",
             "text": "QR-bill payments are matched automatically with their invoice."
+          }
+        ]
+      },
+      {
+        "name": "Payroll",
+        "items": [
+          {
+            "title": "Employees",
+            "text": "Their details, employment and pay, all in one place."
+          },
+          {
+            "title": "Social contributions",
+            "text": "AHV, ALV, FAK, UVG, KTG and BVG, included on every payslip."
+          },
+          {
+            "title": "Payslips",
+            "text": "Create everyone’s payslips in one go, check them and pay. It’s all booked in your journal."
+          },
+          {
+            "title": "Year-end",
+            "text": "Salary certificates for your team, and the figures for your salary declarations."
           }
         ]
       },

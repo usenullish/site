@@ -1,11 +1,13 @@
 ---
 import { i18n } from "../i18n/i18n.ts";
 
-const { features } = i18n(Astro.currentLocale);
+const { lang, features } = i18n(Astro.currentLocale);
+
+const payrollIndex = 2;
 ---
 
 <div class="features not-content">
-  {features.groups.map(({ name, items }) => (
+  {features.groups.map(({ name, items }, index) => (
     <section class="group">
       <h2>
         <span class="slashes" aria-hidden="true">
@@ -22,6 +24,13 @@ const { features } = i18n(Astro.currentLocale);
           </li>
         ))}
       </ul>
+
+      {index === payrollIndex && (
+        <p class="note">
+          <a href={`/${lang}/payroll/#swissdec`}>{features.payrollNotCertified.link}</a>{" "}
+          {features.payrollNotCertified.text}
+        </p>
+      )}
     </section>
   ))}
 </div>
@@ -53,6 +62,21 @@ const { features } = i18n(Astro.currentLocale);
     padding: 1.5rem 0 0;
     border-block-start: var(--layout-section-border);
     list-style: none;
+  }
+
+  .note {
+    margin: 1.5rem 0 0;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+    text-align: end;
+  }
+
+  .note a {
+    color: inherit;
+  }
+
+  .note a:hover {
+    color: var(--sl-color-white);
   }
 
   h3 {
