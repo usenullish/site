@@ -143,6 +143,19 @@ The documentation also exists in German, French and Italian under \`/de/\`, \`/f
           ],
         },
         {
+          label: "Payroll",
+          translations: { de: "Löhne", fr: "Salaires", it: "Stipendi" },
+          collapsed: true,
+          items: [
+            { slug: "payroll/setup" },
+            { slug: "payroll/employees" },
+            { slug: "payroll/insurances" },
+            { slug: "payroll/payslips" },
+            { slug: "payroll/wage-types" },
+            { slug: "payroll/year-end" },
+          ],
+        },
+        {
           label: "Accounting",
           translations: { de: "Buchhaltung", fr: "Comptabilité", it: "Contabilità" },
           collapsed: true,
@@ -181,6 +194,15 @@ The documentation also exists in German, French and Italian under \`/de/\`, \`/f
               label: "From Banana",
               translations: { de: "Von Banana", fr: "Depuis Banana", it: "Da Banana" },
               slug: "migration/banana",
+            },
+            {
+              label: "Payroll during the year",
+              translations: {
+                de: "Löhne während des Jahres",
+                fr: "Les salaires en cours d'année",
+                it: "Gli stipendi a metà anno",
+              },
+              slug: "migration/payroll",
             },
           ],
         },
