@@ -1,5 +1,7 @@
 .sl-link-button {
   border-radius: 0;
+  font-size: var(--sl-text-sm);
+  padding: 0.6875rem 1.125rem;
 }
 
 .pagination-links a {
