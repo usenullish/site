@@ -19,13 +19,15 @@
   }
 
   :root[data-has-hero] div.page > header.header > div.header {
+    position: relative;
     max-width: var(--layout-max-width);
     width: 100%;
     margin: 0 auto;
     border: var(--layout-section-border);
-    padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
+    --layout-header-pad-y: calc(var(--sl-nav-pad-y) + var(--layout-header-extra, 0rem) / 2);
+    padding: var(--layout-header-pad-y) calc(2 * var(--sl-nav-pad-x));
     min-height: calc(
-      2 * var(--sl-nav-pad-y) + 1.25rem + var(--sl-text-sm) * var(--sl-line-height) + 2px
+      2 * var(--layout-header-pad-y) + 1.25rem + var(--sl-text-sm) * var(--sl-line-height) + 2px
     );
   }
 
@@ -56,5 +58,44 @@
     border-top: var(--layout-section-border);
     padding: 3rem calc(2 * var(--sl-content-pad-x));
     margin: 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      :root[data-has-hero] {
+        --layout-header-grow: 2rem;
+      }
+
+      :root[data-has-hero] div.page > header.header {
+        --layout-header-extra: var(--layout-header-grow);
+        animation-name: header-shrink;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 6rem;
+      }
+
+      :root[data-has-hero] div.page > header.header > div.header {
+        transition:
+          padding 300ms ease,
+          min-height 300ms ease;
+      }
+
+      :root[data-has-hero] div.page > div.main-frame {
+        padding-top: calc(
+          var(--sl-nav-height) + var(--sl-mobile-toc-height) + var(--layout-header-grow)
+        );
+      }
+    }
+  }
+}
+
+@keyframes header-shrink {
+  from {
+    --layout-header-extra: var(--layout-header-grow);
+  }
+
+  to {
+    --layout-header-extra: 0rem;
   }
 }
