@@ -1,6 +1,7 @@
 :root {
   --layout-max-width: 1078px;
   --layout-section-border: 1px solid var(--sl-color-hairline-shade);
+  --layout-section-pad-x: var(--sl-content-pad-x);
 }
 
 :root[data-has-hero] main {
@@ -8,6 +9,10 @@
 }
 
 @media screen and (min-width: 1140px) {
+  :root {
+    --layout-section-pad-x: calc(2 * var(--sl-content-pad-x));
+  }
+
   :root[data-has-hero] div.page {
     padding: var(--sl-main-pad);
   }

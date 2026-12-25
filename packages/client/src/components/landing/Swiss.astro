@@ -23,8 +23,8 @@ const items = swiss.map((item, i) => ({ ...item, Icon: icons[i] }));
   .swiss {
     display: grid;
     gap: 2rem;
-    margin: 6rem 0 0;
-    padding: 4rem 0;
+    margin: 6rem calc(-1 * var(--layout-section-pad-x)) 0;
+    padding: 4rem var(--layout-section-pad-x);
     border-block-start: var(--layout-section-border);
     list-style: none;
     line-height: 1.5;

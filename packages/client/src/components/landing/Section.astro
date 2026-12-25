@@ -35,7 +35,9 @@ const { label, title, punchline, lead } = Astro.props;
   }
 
   .label {
-    margin: 0;
+    margin: 0 calc(-1 * var(--layout-section-pad-x)) 3rem;
+    padding: 1.5rem var(--layout-section-pad-x);
+    border-block: var(--layout-section-border);
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-sm);
   }
