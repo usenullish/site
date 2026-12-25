@@ -5,13 +5,14 @@ interface Props {
   punchline?: string;
   lead?: string;
   highlight?: boolean;
+  plain?: boolean;
 }
 
-const { label, title, punchline, lead, highlight = false } = Astro.props;
+const { label, title, punchline, lead, highlight = false, plain = false } = Astro.props;
 ---
 
 <section class="not-content">
-  <p class:list={["label", { highlight }]}>
+  <p class:list={["label", { highlight, plain }]}>
     <span class="slashes">{"//"}</span> {label}
   </p>
 
@@ -50,7 +51,23 @@ const { label, title, punchline, lead, highlight = false } = Astro.props;
     --hatch-color: color-mix(in oklch, var(--sl-color-accent) 70%, transparent);
   }
 
-  .label::after {
+  .label.plain {
+    border-block-end: none;
+  }
+
+  .label.plain::after {
+    content: "0.00" / "";
+    margin-inline-start: auto;
+    margin-block-end: calc(-0.15rem - 3px);
+    padding-block-end: 0.15rem;
+    border-block-end: 3px double var(--sl-color-accent);
+  }
+
+  .label.plain:lang(fr)::after {
+    content: "0,00" / "";
+  }
+
+  .label:not(.plain)::after {
     content: "";
     flex: 1;
     margin: -1.5rem calc(-1 * var(--layout-section-pad-x)) -1.5rem 1.5rem;
