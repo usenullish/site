@@ -5,6 +5,12 @@ import type { StarlightUserConfig } from "@astrojs/starlight/types";
 import sitemap from "@astrojs/sitemap";
 import starlightLlmsTxt from "starlight-llms-txt";
 
+// Astro has no config option to disable telemetry, neither locally nor in CI.
+// Source of the workaround: https://github.com/withastro/astro/issues/11820#issuecomment-5733934119
+const env = process.env;
+env.ASTRO_TELEMETRY_DISABLED = "1";
+env.ASTRO_DISABLE_UPDATE_CHECK = "true";
+
 const locales = {
   en: {
     label: "English",
