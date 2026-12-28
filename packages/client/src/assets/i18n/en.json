@@ -144,7 +144,7 @@
     "steps": [
       {
         "title": "Your CRM closes a deal",
-        "text": "Through one of 150+ API endpoints.",
+        "text": "Through one of 280+ API endpoints.",
         "source": "CRM"
       },
       {
@@ -154,7 +154,7 @@
       },
       {
         "title": "Your agent asks",
-        "text": "One of 100+ MCP tools.",
+        "text": "One of 220+ MCP tools.",
         "source": "AI agent"
       }
     ],
