@@ -1,0 +1,52 @@
+---
+title: Skills
+description: Insegna la contabilità svizzera al tuo agente IA, dalla prima registrazione alla chiusura annuale.
+head:
+  - tag: title
+    content: "La contabilità svizzera per il tuo agente IA: le skill | nullish"
+---
+
+Il tuo agente IA sa scrivere codice e rispondere alle e-mail. Con le skill di nullish se ne intende anche di contabilità svizzera: quale conto scegliere, cosa controllare e quando fermarsi per chiedere a te.
+
+Le skill sono istruzioni scritte, come un manuale per il tuo agente. Lo apre alla pagina giusta quando gli serve, per esempio prima di preparare il tuo rendiconto IVA.
+
+## Cosa impara il tuo agente
+
+- **Contabilità**: registrare, scegliere i conti, correggere gli errori e leggere i rapporti.
+- **Fatturazione**: creare le fatture, aprirle e incassare.
+- **Banca**: riconciliare i movimenti bancari con fatture e registrazioni.
+- **IVA**: distinguere i metodi e preparare il rendiconto.
+- **Stipendi**: dalla configurazione al versamento degli stipendi.
+- **Fine anno**: chiudere l'anno ed emettere i certificati di salario.
+- **Migrazione**: passare da Bexio, Banana o un altro software.
+- **Modelli**: personalizzare il PDF delle fatture e delle buste paga.
+
+## Installazione
+
+Per installare le skill, esegui uno dei comandi qui sotto. Le scarica in una cartella e il tuo agente le usa ogni volta che gli chiedi qualcosa sulla tua contabilità.
+
+### Claude Code
+
+```sh
+git clone https://github.com/usenullish/skills.git ~/.claude/skills/nullish
+```
+
+### Codex
+
+```sh
+git clone https://github.com/usenullish/skills.git ~/.agents/skills/nullish
+```
+
+### Altri agenti
+
+```sh
+npx skills add usenullish/skills
+```
+
+## Collega nullish
+
+Per lavorare nella tua organizzazione, il tuo agente ha bisogno anche dell'accesso a nullish. Segui la guida per [Claude Code](/it/integrations/claude-code/), [Codex](/it/integrations/codex/) o [Grok Build](/it/integrations/grok-build/), oppure [collega un altro agente](/it/developers/mcp/).
+
+## Aggiornamento
+
+Per avere l'ultima versione delle skill, esegui `git pull` nella cartella clonata, oppure `npx skills update` se le hai installate con `npx`.

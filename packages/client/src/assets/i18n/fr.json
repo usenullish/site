@@ -379,6 +379,10 @@
           {
             "title": "Serveur MCP",
             "text": "Connecte Claude, ChatGPT ou ton propre agent, avec les mêmes outils que l’assistant."
+          },
+          {
+            "title": "Skills",
+            "text": "Apprends la comptabilité suisse à ton agent IA, des écritures à la TVA, aux salaires et au bouclement."
           }
         ]
       },
