@@ -1,0 +1,52 @@
+---
+title: Skills
+description: Teach your AI agent Swiss accounting, from the first journal entry to the year-end closing.
+head:
+  - tag: title
+    content: "Swiss accounting skills for AI agents | nullish"
+---
+
+Your AI agent can write code and answer emails. With the nullish skills, it also knows Swiss accounting: which account to choose, what to check, and when to stop and ask you.
+
+Skills are written instructions, like a handbook for your agent. It opens the right page when a job calls for it, for example before preparing your VAT declaration.
+
+## What your agent learns
+
+- **Accounting**: book entries, choose accounts, correct mistakes and read the reports.
+- **Invoicing**: create invoices, open them and get paid.
+- **Banking**: match bank movements with invoices and entries.
+- **VAT**: tell the methods apart and prepare the declaration.
+- **Payroll**: go from the setup to paying the salaries.
+- **Year-end**: close the year and issue the salary certificates.
+- **Migration**: switch from Bexio, Banana or another software.
+- **Templates**: design the PDF of your invoices and payslips.
+
+## Installation
+
+To install the skills, run one of the commands below. It downloads them to a folder, and your agent uses them whenever you ask about your accounting.
+
+### Claude Code
+
+```sh
+git clone https://github.com/usenullish/skills.git ~/.claude/skills/nullish
+```
+
+### Codex
+
+```sh
+git clone https://github.com/usenullish/skills.git ~/.agents/skills/nullish
+```
+
+### Other agents
+
+```sh
+npx skills add usenullish/skills
+```
+
+## Connect nullish
+
+To work in your organization, your agent also needs access to nullish. Follow the guide for [Claude Code](/en/integrations/claude-code/), [Codex](/en/integrations/codex/) or [Grok Build](/en/integrations/grok-build/), or [connect any other agent](/en/developers/mcp/).
+
+## Update
+
+To get the latest version of the skills, run `git pull` in the folder you cloned, or `npx skills update` if you installed them with `npx`.

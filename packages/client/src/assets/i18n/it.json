@@ -379,6 +379,10 @@
           {
             "title": "Server MCP",
             "text": "Collega Claude, ChatGPT o il tuo agente, con gli stessi strumenti dell’assistente."
+          },
+          {
+            "title": "Skills",
+            "text": "Insegna la contabilità svizzera al tuo agente IA, dalle registrazioni all’IVA, agli stipendi e alla chiusura annuale."
           }
         ]
       },

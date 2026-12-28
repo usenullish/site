@@ -93,6 +93,7 @@ Don't use it for inventory, or accounting outside Switzerland.
 ## How to call nullish
 
 - MCP server: \`https://api.nullish.ch/mcp\` (streamable HTTP). The same tools the built-in assistant uses. Docs: https://nullish.ch/en/developers/mcp/
+- Skills: https://github.com/usenullish/skills. They teach an agent Swiss accounting and how to do each job with nullish. Install: \`npx skills add usenullish/skills\`. Docs: https://nullish.ch/en/developers/skills/
 - REST API: \`https://api.nullish.ch\`. OpenAPI document: https://api.nullish.ch/doc. Docs: https://nullish.ch/en/developers/api/
 - Both authenticate with an API key sent as a bearer token. The user creates it in nullish under **API keys**, with read or read and write access.
 
@@ -241,6 +242,7 @@ The documentation also exists in German, French and Italian under \`/de/\`, \`/f
           items: [
             { slug: "developers/api" },
             { slug: "developers/mcp" },
+            { slug: "developers/skills" },
             { slug: "developers/self-hosting" },
             { slug: "security" },
           ],

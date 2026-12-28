@@ -1,0 +1,52 @@
+---
+title: Skills
+description: Bring deinem KI-Agenten Schweizer Buchhaltung bei, von der ersten Buchung bis zum Jahresabschluss.
+head:
+  - tag: title
+    content: "Schweizer Buchhaltung für KI-Agenten: die Skills | nullish"
+---
+
+Dein KI-Agent schreibt Code und beantwortet E-Mails. Mit den nullish-Skills kennt er sich auch in der Schweizer Buchhaltung aus: welches Konto passt, was zu prüfen ist und wann er besser bei dir nachfragt.
+
+Skills sind schriftliche Anleitungen, wie ein Handbuch für deinen Agenten. Er schlägt die richtige Seite auf, wenn er sie braucht, zum Beispiel bevor er deine MWST-Abrechnung vorbereitet.
+
+## Was dein Agent lernt
+
+- **Buchhaltung**: buchen, Konten wählen, Fehler korrigieren und Berichte lesen.
+- **Rechnungen**: erstellen, eröffnen und Zahlungen erfassen.
+- **Bank**: Bankbewegungen mit Rechnungen und Buchungen abgleichen.
+- **MWST**: die Methoden unterscheiden und die Abrechnung vorbereiten.
+- **Löhne**: von der Einrichtung bis zur Lohnzahlung.
+- **Jahresende**: das Jahr abschliessen und Lohnausweise ausstellen.
+- **Migration**: von Bexio, Banana oder einer anderen Software wechseln.
+- **Vorlagen**: das PDF deiner Rechnungen und Lohnabrechnungen gestalten.
+
+## Installation
+
+Um die Skills zu installieren, führ einen der folgenden Befehle aus. Er lädt sie in einen Ordner, und dein Agent nutzt sie, sobald du ihn etwas zu deiner Buchhaltung fragst.
+
+### Claude Code
+
+```sh
+git clone https://github.com/usenullish/skills.git ~/.claude/skills/nullish
+```
+
+### Codex
+
+```sh
+git clone https://github.com/usenullish/skills.git ~/.agents/skills/nullish
+```
+
+### Andere Agenten
+
+```sh
+npx skills add usenullish/skills
+```
+
+## Mit nullish verbinden
+
+Damit dein Agent in deiner Organisation arbeiten kann, braucht er noch Zugriff auf nullish. Folge der Anleitung für [Claude Code](/de/integrations/claude-code/), [Codex](/de/integrations/codex/) oder [Grok Build](/de/integrations/grok-build/), oder [verbinde einen anderen Agenten](/de/developers/mcp/).
+
+## Aktualisieren
+
+Um die neuste Version der Skills zu holen, führ `git pull` im geklonten Ordner aus, oder `npx skills update`, wenn du sie mit `npx` installiert hast.

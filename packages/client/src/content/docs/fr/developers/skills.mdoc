@@ -1,0 +1,52 @@
+---
+title: Skills
+description: Apprends la comptabilité suisse à ton agent IA, de la première écriture au bouclement.
+head:
+  - tag: title
+    content: "La comptabilité suisse pour ton agent IA : les skills | nullish"
+---
+
+Ton agent IA sait coder et répondre à tes e-mails. Avec les skills nullish, il s'y connaît aussi en comptabilité suisse : quel compte choisir, quoi vérifier, et quand s'arrêter pour te demander.
+
+Les skills sont des instructions écrites, comme un manuel pour ton agent. Il l'ouvre à la bonne page quand il en a besoin, par exemple avant de préparer ton décompte TVA.
+
+## Ce que ton agent apprend
+
+- **Comptabilité** : passer des écritures, choisir les comptes, corriger les erreurs et lire les rapports.
+- **Facturation** : créer des factures, les ouvrir et encaisser.
+- **Banque** : rapprocher les mouvements bancaires des factures et des écritures.
+- **TVA** : distinguer les méthodes et préparer le décompte.
+- **Salaires** : de la mise en place au versement des salaires.
+- **Fin d'année** : boucler l'exercice et établir les certificats de salaire.
+- **Migration** : quitter Bexio, Banana ou un autre logiciel.
+- **Modèles** : personnaliser le PDF de tes factures et de tes décomptes de salaire.
+
+## Installation
+
+Pour installer les skills, lance l'une des commandes ci-dessous. Elle les télécharge dans un dossier, et ton agent s'en sert dès que tu lui parles de ta comptabilité.
+
+### Claude Code
+
+```sh
+git clone https://github.com/usenullish/skills.git ~/.claude/skills/nullish
+```
+
+### Codex
+
+```sh
+git clone https://github.com/usenullish/skills.git ~/.agents/skills/nullish
+```
+
+### Autres agents
+
+```sh
+npx skills add usenullish/skills
+```
+
+## Brancher nullish
+
+Pour travailler dans ton organisation, ton agent a aussi besoin d'un accès à nullish. Suis le guide pour [Claude Code](/fr/integrations/claude-code/), [Codex](/fr/integrations/codex/) ou [Grok Build](/fr/integrations/grok-build/), ou [branche un autre agent](/fr/developers/mcp/).
+
+## Mettre à jour
+
+Pour obtenir la dernière version des skills, lance `git pull` dans le dossier cloné, ou `npx skills update` si tu les as installés avec `npx`.

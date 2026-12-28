@@ -379,6 +379,10 @@
           {
             "title": "MCP server",
             "text": "Connect Claude, ChatGPT or your own agent, with the same tools as the assistant."
+          },
+          {
+            "title": "Skills",
+            "text": "Teach your AI agent Swiss accounting, from journal entries to VAT, payroll and year-end."
           }
         ]
       },

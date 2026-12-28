@@ -384,6 +384,10 @@
           {
             "title": "MCP-Server",
             "text": "Verbinde Claude, ChatGPT oder deinen eigenen Agenten, mit denselben Werkzeugen wie der Assistent."
+          },
+          {
+            "title": "Skills",
+            "text": "Bring deinem KI-Agenten Schweizer Buchhaltung bei, von Buchungen über MWST und Löhne bis zum Jahresabschluss."
           }
         ]
       },
