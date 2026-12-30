@@ -4,7 +4,6 @@ import {
   Bell,
   ChevronDown,
   ChevronRight,
-  ChevronsUpDown,
   Ellipsis,
   Eye,
   PanelLeft,
@@ -20,8 +19,8 @@ import {
   journal,
   organization,
   paid,
+  rail,
   selectedClient,
-  sidebar,
   views as screens,
 } from "./data.ts";
 
@@ -44,7 +43,6 @@ const strong = (text: string) => text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</str
 const initials = (first: string, last: string) => `${first[0]}${last[0]}`;
 
 const client = selectedClient[lang];
-const navigation = sidebar({ nav: n });
 const views = screens({ nav: n, month });
 const entries = journal({ labels: t });
 ---
@@ -64,35 +62,21 @@ const entries = journal({ labels: t });
       </div>
 
       <aside class="side layer">
-        <div class="org">
-          <span class="org-logo">S</span>
-          <strong>{organization}</strong>
-          <ChevronsUpDown class="icon" />
-        </div>
+        <span class="org-logo">S</span>
 
         <nav>
-          {navigation.map(({ group, items }) => (
+          {rail.map((items) => (
             <div class="group">
-              {group !== undefined && <span class="group-label">{group}</span>}
-              {items.map(({ id, icon: Glyph, label, more }) => (
+              {items.map(({ id, icon: Glyph }) => (
                 <span class:list={["item", { active: id === "assistant" }]} data-nav={id}>
                   <Glyph class="icon" />
-                  {label}
-                  {more === true && <ChevronRight class="icon more" />}
                 </span>
               ))}
             </div>
           ))}
         </nav>
 
-        <div class="user">
-          <span class="avatar">A</span>
-          <span class="who">
-            <strong>Alex</strong>
-            <small>alex@example.com</small>
-          </span>
-          <ChevronsUpDown class="icon" />
-        </div>
+        <span class="avatar">A</span>
       </aside>
 
       <header class="bar layer">
@@ -602,6 +586,7 @@ const entries = journal({ labels: t });
     --s-line: color-mix(in oklab, var(--s-ink) 11%, var(--s-bg));
     --s-soft: color-mix(in oklab, var(--s-ink) 7%, var(--s-bg));
     --s-accent: var(--sl-color-accent);
+    --s-active: color-mix(in oklab, var(--s-accent) 20%, var(--s-bg));
     --s-shadow: color-mix(in oklab, var(--s-ink) 22%, transparent);
     --flight: 2.6s cubic-bezier(0.45, 0, 0.25, 1) both;
 
@@ -611,6 +596,7 @@ const entries = journal({ labels: t });
   }
 
   :global(:root[data-theme="dark"]) .demo {
+    --s-active: color-mix(in oklab, var(--s-accent) 40%, var(--s-bg));
     --s-shadow: oklch(0 0 0 / 65%);
   }
 
@@ -627,7 +613,7 @@ const entries = journal({ labels: t });
   .window {
     position: relative;
     display: grid;
-    grid-template-columns: 19em 1fr;
+    grid-template-columns: 3.7em 1fr;
     grid-template-rows: 2.6em 3.4em 1fr;
     aspect-ratio: 1440 / 914;
     font-size: 0.9cqi;
@@ -682,32 +668,19 @@ const entries = journal({ labels: t });
     grid-area: 2 / 1 / 4 / 2;
     display: flex;
     flex-direction: column;
-    gap: 1em;
-    padding: 0.7em 0.6em;
+    align-items: center;
+    gap: 1.2em;
+    padding: 0.5em 0;
     background: var(--s-side);
     border-right: 1px solid var(--s-line);
     overflow: hidden;
   }
 
-  .org,
-  .user {
-    display: flex;
-    align-items: center;
-    gap: 0.7em;
-    padding: 0.1em 0.4em;
-  }
-
-  .org strong,
-  .who {
-    flex: 1;
-    white-space: nowrap;
-  }
-
   .org-logo {
     display: grid;
     place-items: center;
-    width: 2.2em;
-    height: 2.2em;
+    width: 2.4em;
+    height: 2.4em;
     color: oklch(1 0 0);
     background: var(--s-accent);
   }
@@ -715,7 +688,7 @@ const entries = journal({ labels: t });
   nav {
     display: flex;
     flex-direction: column;
-    gap: 0.8em;
+    justify-content: space-between;
     flex: 1;
     min-height: 0;
   }
@@ -725,26 +698,16 @@ const entries = journal({ labels: t });
     flex-direction: column;
   }
 
-  .group-label {
-    padding: 0 0.4em 0.2em;
-    color: var(--s-dim);
-  }
-
   .item {
-    display: flex;
-    align-items: center;
-    gap: 0.7em;
-    padding: 0.28em 0.4em;
-    white-space: nowrap;
+    display: grid;
+    place-items: center;
+    width: 2.4em;
+    height: 2.4em;
     transition: background-color 0.4s;
   }
 
   .item.active {
-    background: var(--s-soft);
-  }
-
-  .item .more {
-    margin-left: auto;
+    background: var(--s-active);
   }
 
   .avatar,
@@ -764,17 +727,6 @@ const entries = journal({ labels: t });
     font-size: 0.9em;
     color: var(--s-dim);
     border: 1px solid var(--s-line);
-  }
-
-  .who {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.25;
-  }
-
-  .who small {
-    color: var(--s-dim);
-    font-size: 0.9em;
   }
 
   .bar {
@@ -847,7 +799,7 @@ const entries = journal({ labels: t });
   .chat {
     display: flex;
     flex-direction: column;
-    padding: 1.6em 14% 1.2em;
+    padding: 1.6em 19% 1.2em;
   }
 
   .thread {

@@ -1,21 +1,13 @@
 import type { AstroComponentFactory } from "astro/runtime/server/render/astro/factory.js";
 import {
-  Banknote,
-  BookOpen,
+  Calculator,
   DatabaseArrowUp,
-  FileCheck,
-  FileText,
-  IdCard,
   Landmark,
-  Receipt,
-  Scale,
-  ScrollText,
+  ReceiptText,
   Settings,
-  ShieldCheck,
   Sparkles,
-  TrendingUp,
-  Users,
   UsersRound,
+  Wallet,
 } from "@lucide/astro";
 import type { I18nDemo } from "../../i18n/i18n.types.ts";
 import type { Languages } from "../../i18n/languages.ts";
@@ -109,61 +101,30 @@ export const employees = [
   },
 ];
 
-export const sidebar = ({
-  nav: n,
-}: {
-  nav: I18nDemo["nav"];
-}): {
-  group?: string;
-  items: { id: string; icon: AstroComponentFactory; label: string; more?: boolean }[];
-}[] => [
-  { items: [{ id: "assistant", icon: Sparkles, label: n.assistant }] },
-  {
-    group: n.billing,
-    items: [
-      { id: "clients", icon: Users, label: n.clients },
-      { id: "invoices", icon: FileText, label: n.invoices },
-    ],
-  },
-  { group: n.banking, items: [{ id: "bank", icon: Landmark, label: n.bankAccounts }] },
-  {
-    group: n.payroll,
-    items: [
-      { id: "employees", icon: IdCard, label: n.employees },
-      { id: "insurances", icon: ShieldCheck, label: n.insurances },
-      { id: "payslips", icon: Banknote, label: n.payslips },
-      { id: "salary-declaration", icon: FileCheck, label: n.salaryDeclaration },
-    ],
-  },
-  {
-    group: n.accounting,
-    items: [
-      { id: "journal", icon: BookOpen, label: n.journal },
-      { id: "balance", icon: Scale, label: n.balanceSheet },
-      { id: "income", icon: TrendingUp, label: n.incomeStatement },
-      { id: "ledger", icon: ScrollText, label: n.accountLedger },
-      { id: "vat", icon: Receipt, label: n.vat },
-    ],
-  },
-  {
-    group: n.organization,
-    items: [
-      { id: "team", icon: UsersRound, label: n.team, more: true },
-      { id: "settings", icon: Settings, label: n.settings, more: true },
-      { id: "migrations", icon: DatabaseArrowUp, label: n.migrations },
-    ],
-  },
+export const rail: { id: string; icon: AstroComponentFactory }[][] = [
+  [
+    { id: "assistant", icon: Sparkles },
+    { id: "billing", icon: ReceiptText },
+    { id: "banking", icon: Landmark },
+    { id: "payroll", icon: Wallet },
+    { id: "accounting", icon: Calculator },
+  ],
+  [
+    { id: "team", icon: UsersRound },
+    { id: "settings", icon: Settings },
+    { id: "migrations", icon: DatabaseArrowUp },
+  ],
 ];
 
 export const views = ({ nav: n, month }: { nav: I18nDemo["nav"]; month: string }) =>
   ({
-    chat: { nav: "assistant", crumbs: [] },
-    clients: { nav: "clients", crumbs: [n.clients] },
-    invoices: { nav: "invoices", crumbs: [n.invoices] },
-    bank: { nav: "bank", crumbs: [n.bankAccounts] },
-    journal: { nav: "journal", crumbs: [n.journal] },
-    employees: { nav: "employees", crumbs: [n.employees] },
-    payslips: { nav: "payslips", crumbs: [n.payslips, month] },
+    chat: { nav: "assistant", crumbs: [n.assistant] },
+    clients: { nav: "billing", crumbs: [n.clients] },
+    invoices: { nav: "billing", crumbs: [n.invoices] },
+    bank: { nav: "banking", crumbs: [n.bankAccounts] },
+    journal: { nav: "accounting", crumbs: [n.journal] },
+    employees: { nav: "payroll", crumbs: [n.employees] },
+    payslips: { nav: "payroll", crumbs: [n.payslips, month] },
   }) as const;
 
 export const journal = ({ labels: t }: { labels: I18nDemo["labels"] }) => {
