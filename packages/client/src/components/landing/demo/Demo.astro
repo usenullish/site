@@ -28,7 +28,7 @@ const { lang, demo } = i18n(Astro.currentLocale);
 const { nav: n, chat, turns, labels: t } = demo;
 
 const month = new Intl.DateTimeFormat(`${lang}-CH`, { month: "long", year: "numeric" }).format(
-  new Date(2026, 10, 1),
+  new Date(2027, 10, 1),
 );
 
 const numbers = new Intl.NumberFormat(`${lang}-CH`, {
@@ -403,7 +403,7 @@ const entries = journal({ labels: t });
                     {first} {last}
                   </td>
                   <td>
-                    {date("01.11.2026")} – {date("30.11.2026")}
+                    {date("01.11.2027")} – {date("30.11.2027")}
                   </td>
                   <td>CHF</td>
                   <td class="num">{chf(gross)}</td>
