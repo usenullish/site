@@ -14,7 +14,7 @@
       "balance": "balance"
     },
     "assistant": {
-      "question": "How much VAT do I owe for 2026?",
+      "question": "How much VAT do I owe for 2027?",
       "thinking": "thinking…",
       "thought": "thought for 2s",
       "detail": "net tax rate, from 41 invoices"
@@ -22,7 +22,7 @@
   },
   "video": {
     "label": "Demo of the nullish assistant",
-    "description": "In the nullish app, the assistant is asked three questions about the company's books: how much a client paid this year, what is left on the bank account, and how much VAT is owed for 2026. It answers each one with figures taken from the accounting: the client's paid invoices, the bank balance with money in and out since the start of the year, and the VAT due under the net rate method."
+    "description": "In the nullish app, the assistant is asked three questions about the company's books: how much a client paid this year, what is left on the bank account, and how much VAT is owed for 2027. It answers each one with figures taken from the accounting: the client's paid invoices, the bank balance with money in and out since the start of the year, and the VAT due under the net rate method."
   },
   "demo": {
     "label": "Demo of the nullish app",

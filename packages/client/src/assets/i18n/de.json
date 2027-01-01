@@ -14,7 +14,7 @@
       "balance": "saldo"
     },
     "assistant": {
-      "question": "Wie viel MWST schulde ich für 2026?",
+      "question": "Wie viel MWST schulde ich für 2027?",
       "thinking": "denkt nach…",
       "thought": "2 s nachgedacht",
       "detail": "nach Saldosteuersatz, aus 41 Rechnungen"
@@ -22,7 +22,7 @@
   },
   "video": {
     "label": "Demo des nullish-Assistenten",
-    "description": "Der Assistent in der nullish-App bekommt drei Fragen zur Buchhaltung einer Firma: Wie viel hat ein Kunde dieses Jahr bezahlt? Was liegt noch auf dem Bankkonto? Wie viel MWST ist für 2026 geschuldet? Er antwortet jeweils mit Zahlen direkt aus der Buchhaltung: den bezahlten Rechnungen des Kunden, dem Banksaldo mit allen Ein- und Ausgängen seit Jahresbeginn und der geschuldeten MWST nach Saldosteuersatz."
+    "description": "Der Assistent in der nullish-App bekommt drei Fragen zur Buchhaltung einer Firma: Wie viel hat ein Kunde dieses Jahr bezahlt? Was liegt noch auf dem Bankkonto? Wie viel MWST ist für 2027 geschuldet? Er antwortet jeweils mit Zahlen direkt aus der Buchhaltung: den bezahlten Rechnungen des Kunden, dem Banksaldo mit allen Ein- und Ausgängen seit Jahresbeginn und der geschuldeten MWST nach Saldosteuersatz."
   },
   "demo": {
     "label": "Demo der nullish-App",

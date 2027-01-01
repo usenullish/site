@@ -67,18 +67,18 @@ export const invoices = ({ client }: { client: string }) => {
   const [second, third] = [NEBBIA, VELO, CHOCOLATERIE].filter((name) => name !== client);
 
   return [
-    { issued: "01.10.2026", due: "31.10.2026", client, total: 1297.2 },
-    { issued: "18.08.2026", due: "17.09.2026", client: second, total: 2486.3 },
-    { issued: "02.06.2026", due: "02.07.2026", client: third, total: 10269.5 },
-    { issued: "20.04.2026", due: "20.05.2026", client: "Anna Muster", total: 702.65 },
-    { issued: "03.03.2026", due: "02.04.2026", client, total: 7783.2 },
-    { issued: "15.01.2026", due: "14.02.2026", client: "Alpenblick Design GmbH", total: 5188.8 },
+    { issued: "01.10.2027", due: "31.10.2027", client, total: 1297.2 },
+    { issued: "18.08.2027", due: "17.09.2027", client: second, total: 2486.3 },
+    { issued: "02.06.2027", due: "02.07.2027", client: third, total: 10269.5 },
+    { issued: "20.04.2027", due: "20.05.2027", client: "Anna Muster", total: 702.65 },
+    { issued: "03.03.2027", due: "02.04.2027", client, total: 7783.2 },
+    { issued: "15.01.2027", due: "14.02.2027", client: "Alpenblick Design GmbH", total: 5188.8 },
   ];
 };
 
 export const paid = [
-  { title: "Website redesign", date: "25.03.2026", amount: 7783.2 },
-  { title: "Maintenance Q3", date: "27.10.2026", amount: 1297.2 },
+  { title: "Website redesign", date: "25.03.2027", amount: 7783.2 },
+  { title: "Maintenance Q3", date: "27.10.2027", amount: 1297.2 },
 ];
 
 export const employees = [
@@ -95,7 +95,7 @@ export const employees = [
     last: "Rossi",
     first: "Marco",
     workload: "60 %",
-    since: "01.09.2026",
+    since: "01.09.2027",
     gross: 4200,
     toPay: 3685.8,
   },
@@ -136,7 +136,7 @@ export const journal = ({ labels: t }: { labels: I18nDemo["labels"] }) => {
   return [
     {
       number: "13",
-      date: "27.10.2026",
+      date: "27.10.2027",
       reference: t.invoicePayment,
       tag: true,
       debit: bank,
@@ -146,8 +146,8 @@ export const journal = ({ labels: t }: { labels: I18nDemo["labels"] }) => {
     },
     {
       number: "23",
-      date: "01.10.2026",
-      reference: `${t.rent} 10/2026`,
+      date: "01.10.2027",
+      reference: `${t.rent} 10/2027`,
       tag: false,
       debit: rent,
       credit: bank,
@@ -156,7 +156,7 @@ export const journal = ({ labels: t }: { labels: I18nDemo["labels"] }) => {
     },
     {
       number: "12",
-      date: "01.10.2026",
+      date: "01.10.2027",
       reference: t.invoiceOpening,
       tag: true,
       debit: receivable,
@@ -166,7 +166,7 @@ export const journal = ({ labels: t }: { labels: I18nDemo["labels"] }) => {
     },
     {
       number: "11",
-      date: "11.09.2026",
+      date: "11.09.2027",
       reference: t.invoicePayment,
       tag: true,
       debit: bank,
@@ -176,8 +176,8 @@ export const journal = ({ labels: t }: { labels: I18nDemo["labels"] }) => {
     },
     {
       number: "22",
-      date: "01.09.2026",
-      reference: `${t.rent} 09/2026`,
+      date: "01.09.2027",
+      reference: `${t.rent} 09/2027`,
       tag: false,
       debit: rent,
       credit: bank,
@@ -186,7 +186,7 @@ export const journal = ({ labels: t }: { labels: I18nDemo["labels"] }) => {
     },
     {
       number: "10",
-      date: "18.08.2026",
+      date: "18.08.2027",
       reference: t.invoiceOpening,
       tag: true,
       debit: receivable,
